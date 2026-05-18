@@ -1,0 +1,50 @@
+[
+  {
+    "source_url": "https://www.adabible.org/signup",
+    "normalized_url": "https://www.adabible.org/signup",
+    "output_path": null,
+    "title": null,
+    "status_code": null,
+    "content_type": "skipped_private",
+    "discovered_from": "https://www.adabible.org/",
+    "internal_links": [],
+    "external_links": [],
+    "skipped_reason": "blocked-path"
+  },
+  {
+    "source_url": "https://www.adabible.org/wp-content/uploads/2025/09/Weddings-WITH-Ada-Bible-Church-booklet-contents.pdf",
+    "normalized_url": "https://www.adabible.org/wp-content/uploads/2025/09/Weddings-WITH-Ada-Bible-Church-booklet-contents.pdf",
+    "output_path": null,
+    "title": null,
+    "status_code": null,
+    "content_type": "skipped_asset",
+    "discovered_from": "https://www.adabible.org/care",
+    "internal_links": [],
+    "external_links": [],
+    "skipped_reason": "asset-extension"
+  },
+  {
+    "source_url": "https://www.adabible.org/wp-content/uploads/2017/08/2017_DV-Policies-and-Procedures.pdf",
+    "normalized_url": "https://www.adabible.org/wp-content/uploads/2017/08/2017_DV-Policies-and-Procedures.pdf",
+    "output_path": null,
+    "title": null,
+    "status_code": null,
+    "content_type": "skipped_asset",
+    "discovered_from": "https://www.adabible.org/children",
+    "internal_links": [],
+    "external_links": [],
+    "skipped_reason": "asset-extension"
+  },
+  {
+    "source_url": "https://www.adabible.org/wp-content/uploads/2023/03/dv_policy_procedures_2021_final-1.pdf",
+    "normalized_url": "https://www.adabible.org/wp-content/uploads/2023/03/dv_policy_procedures_2021_final-1.pdf",
+    "output_path": null,
+    "title": null,
+    "status_code": null,
+    "content_type": "skipped_asset",
+    "discovered_from": "https://www.adabible.org/children",
+    "internal_links": [],
+    "external_links": [],
+    "skipped_reason": "asset-extension"
+  }
+]

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+mirror/raw/
+mirror/**/*.html
+.playwright/
+*.log
+.DS_Store

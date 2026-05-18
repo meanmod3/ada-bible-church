@@ -1,0 +1,44 @@
+{
+  "startUrl": "https://www.adabible.org/",
+  "allowedHosts": ["www.adabible.org", "adabible.org"],
+  "blockedHosts": ["my.adabible.org", "give.adabible.org"],
+  "blockedPathPatterns": [
+    "/login",
+    "/signin",
+    "/account",
+    "/my-account",
+    "/admin",
+    "/checkout",
+    "/cart",
+    "/wp-admin",
+    "/wp-login",
+    "/my-account",
+    "/dashboard",
+    "/profile",
+    "/password",
+    "/reset",
+    "/register",
+    "/signup"
+  ],
+  "skipExtensions": [
+    ".pdf", ".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg",
+    ".mp4", ".mp3", ".wav", ".mov",
+    ".zip", ".rar", ".tar", ".gz", ".dmg", ".exe",
+    ".ico", ".css", ".js", ".json", ".xml", ".rss"
+  ],
+  "trackingParams": [
+    "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
+    "fbclid", "gclid", "msclkid", "mc_cid", "mc_eid",
+    "ref", "_ga", "yclid", "igshid"
+  ],
+  "maxPages": 250,
+  "maxDepth": 4,
+  "delayMs": 1500,
+  "concurrency": 1,
+  "navigationTimeoutMs": 30000,
+  "userAgent": "AdaBibleMirrorBot/0.1 (+public-content-audit; contact: site-owner@example.com)",
+  "outputDir": "mirror",
+  "saveRawHtml": false,
+  "downloadImages": false,
+  "respectRobotsTxt": true
+}

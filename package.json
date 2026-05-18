@@ -1,0 +1,28 @@
+{
+  "name": "ada-bible-mirror",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Playwright-based public Markdown mirror of adabible.org for SEO review, AI-search readiness, and content audits.",
+  "type": "module",
+  "scripts": {
+    "crawl": "tsx src/index.ts --config config/ada-bible.config.json",
+    "crawl:dry": "tsx src/index.ts --config config/ada-bible.config.json --dry-run",
+    "crawl:test": "tsx src/index.ts --config config/ada-bible.config.json --max-pages 8 --max-depth 2",
+    "clean:mirror": "tsx src/scripts/clean-mirror.ts",
+    "test:crawler": "tsx --test tests/urlUtils.test.ts tests/classifier.test.ts tests/markdown.test.ts tests/boilerplate.test.ts tests/writer.test.ts",
+    "audit": "tsx src/scripts/content-audit.ts",
+    "install:browsers": "playwright install chromium"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "playwright": "^1.48.0",
+    "turndown": "^7.2.0",
+    "turndown-plugin-gfm": "^1.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.0",
+    "@types/turndown": "^5.0.5",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
