@@ -3,10 +3,11 @@ import { CrawlQueue } from "./queue.js";
 import { Renderer } from "./renderer.js";
 import { extractContent } from "./extractor.js";
 import { classifyUrl } from "./classifier.js";
-import { filterUrl, normalizeUrl, slugFromUrl } from "./urlUtils.js";
+import { filterUrl, normalizeUrl } from "./urlUtils.js";
 import { outputPathFor, writeMarkdown, writeRawHtml } from "./writer.js";
 import { buildMarkdownDocument } from "./markdown.js";
 import { fetchRobotsStatus, isDisallowedByRobots } from "./robots.js";
+import { discoverFromSitemaps } from "./sitemap.js";
 import { writeReports } from "./reporter.js";
 import type {
   CrawlReport,
@@ -24,9 +25,13 @@ export async function runCrawl(cfg: CrawlerConfig, dryRun: boolean): Promise<voi
   const errors: Array<{ url: string; message: string }> = [];
   const warnings: Array<{ url: string; message: string }> = [];
   const contentHashes = new Map<string, string>();
+  const canonicalsSaved = new Map<string, string>(); // canonical_url -> source url that saved it
   let pagesSuccessful = 0;
   let pagesFailed = 0;
+  let pagesNoindexSkipped = 0;
   let duplicatePages = 0;
+  let canonicalDedupSkipped = 0;
+  let retriesTotal = 0;
 
   // robots.txt check
   let robotsBody: string | null = null;
@@ -38,8 +43,24 @@ export async function runCrawl(cfg: CrawlerConfig, dryRun: boolean): Promise<voi
     console.log(`[robots] ${robotsStatus}`);
   }
 
+  // Sitemap seeding (huge coverage boost).
+  console.log("[sitemap] discovering...");
+  const sitemapResult = await discoverFromSitemaps({
+    robotsBody,
+    startUrl: cfg.startUrl,
+    userAgent: cfg.userAgent,
+  });
+  console.log(`[sitemap] fetched=${sitemapResult.fetched_sitemaps} urls=${sitemapResult.urls.length}`);
+
   const startNorm = normalizeUrl(cfg.startUrl, cfg.trackingParams);
   queue.enqueue({ url: startNorm, depth: 0, discoveredFrom: null });
+
+  for (const u of sitemapResult.urls) {
+    const norm = normalizeUrl(u, cfg.trackingParams);
+    const f = filterUrl(norm, cfg);
+    if (!f.ok) continue;
+    queue.enqueue({ url: norm, depth: 1, discoveredFrom: "sitemap" });
+  }
 
   // Dry-run still renders so we can discover real links — we just skip writes.
   const renderer = new Renderer(cfg);
@@ -67,10 +88,19 @@ export async function runCrawl(cfg: CrawlerConfig, dryRun: boolean): Promise<voi
       }
 
       const cls = classifyUrl(item.url);
-      console.log(`[crawl] depth=${item.depth} cls=${cls} ${item.url}`);
+      console.log(`[crawl ${pagesSuccessful + 1}/${cfg.maxPages}] depth=${item.depth} cls=${cls} ${item.url}`);
 
       try {
-        const { html, statusCode, finalUrl } = await renderer.fetch(item.url);
+        const fetchResult = await renderer.fetch(item.url);
+        const { html, statusCode, finalUrl, xRobotsTag, retries } = fetchResult;
+        retriesTotal += retries;
+
+        // Skip if final HTTP status is an error.
+        if (statusCode !== null && statusCode >= 400) {
+          warnings.push({ url: item.url, message: `HTTP ${statusCode}` });
+          skipped.push({ ...buildSkipped(item, cls, `http-${statusCode}`), status_code: statusCode });
+          continue;
+        }
 
         if (!dryRun && cfg.saveRawHtml) writeRawHtml(cfg.outputDir, item.url, html);
 
@@ -81,9 +111,33 @@ export async function runCrawl(cfg: CrawlerConfig, dryRun: boolean): Promise<voi
         }
         queue.markVisited(finalNorm);
 
-        const extracted = extractContent(html, finalUrl, cfg.allowedHosts);
+        const extracted = extractContent(html, finalUrl, cfg.allowedHosts, xRobotsTag);
 
-        // Dedup by body hash.
+        // Respect noindex (meta robots OR X-Robots-Tag).
+        if (extracted.robots.noindex) {
+          pagesNoindexSkipped++;
+          skipped.push({ ...buildSkipped(item, cls, "noindex"), title: extracted.title, status_code: statusCode });
+          continue;
+        }
+
+        // Canonical-URL dedup — if the canonical points to a URL we've already saved,
+        // record but don't write a duplicate file.
+        if (extracted.canonicalUrl) {
+          const canonNorm = normalizeUrl(extracted.canonicalUrl, cfg.trackingParams);
+          if (canonNorm !== item.url && canonicalsSaved.has(canonNorm)) {
+            canonicalDedupSkipped++;
+            skipped.push({
+              ...buildSkipped(item, cls, "canonical-duplicate"),
+              title: extracted.title,
+              canonical_url: canonNorm,
+              status_code: statusCode,
+            });
+            continue;
+          }
+          canonicalsSaved.set(canonNorm, item.url);
+        }
+
+        // Body-hash dedup.
         const previous = contentHashes.get(extracted.contentHash);
         if (previous) {
           duplicatePages++;
@@ -100,6 +154,12 @@ export async function runCrawl(cfg: CrawlerConfig, dryRun: boolean): Promise<voi
           content_type: cls,
           depth: item.depth,
           canonical_url: extracted.canonicalUrl,
+          schema_types: extracted.structured.schema_types,
+          speaker: extracted.structured.speaker,
+          date_published: extracted.structured.date_published,
+          series: extracted.structured.series,
+          event_start: extracted.structured.event_start,
+          event_location: extracted.structured.event_location,
         };
         const doc = buildMarkdownDocument(fm, extracted.bodyMarkdown);
         const outPath = outputPathFor(item.url, cls, cfg.outputDir);
@@ -115,6 +175,9 @@ export async function runCrawl(cfg: CrawlerConfig, dryRun: boolean): Promise<voi
           discovered_from: item.discoveredFrom,
           internal_links: extracted.internalLinks,
           external_links: extracted.externalLinks,
+          canonical_url: extracted.canonicalUrl,
+          noindex: extracted.robots.noindex,
+          schema_types: extracted.structured.schema_types,
         });
         pagesSuccessful++;
 
@@ -155,8 +218,13 @@ export async function runCrawl(cfg: CrawlerConfig, dryRun: boolean): Promise<voi
     pages_successful: pagesSuccessful,
     pages_failed: pagesFailed,
     pages_skipped: skipped.length,
+    pages_noindex_skipped: pagesNoindexSkipped,
     duplicate_pages_detected: duplicatePages,
+    canonical_dedup_skipped: canonicalDedupSkipped,
     robots_status: robotsStatus,
+    sitemap_urls_discovered: sitemapResult.urls.length,
+    sitemaps_fetched: sitemapResult.fetched_sitemaps,
+    retries_total: retriesTotal,
     errors,
     warnings,
     config: cfg,
@@ -172,7 +240,7 @@ export async function runCrawl(cfg: CrawlerConfig, dryRun: boolean): Promise<voi
     dryRun,
   });
 
-  console.log(`[done] saved=${pagesSuccessful} failed=${pagesFailed} skipped=${skipped.length} dup=${duplicatePages}`);
+  console.log(`[done] saved=${pagesSuccessful} failed=${pagesFailed} skipped=${skipped.length} dup=${duplicatePages} noindex=${pagesNoindexSkipped} retries=${retriesTotal}`);
 }
 
 function mapSkipReason(reason?: string): PageClass {

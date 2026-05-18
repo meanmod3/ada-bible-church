@@ -45,6 +45,12 @@ export type Frontmatter = {
   content_type: PageClass;
   depth: number;
   canonical_url?: string | null;
+  schema_types?: string[];
+  speaker?: string;
+  date_published?: string;
+  series?: string;
+  event_start?: string;
+  event_location?: string;
 };
 
 function yamlEscape(value: string): string {
@@ -62,6 +68,14 @@ export function renderFrontmatter(fm: Frontmatter): string {
   if (fm.canonical_url) {
     lines.push(`canonical_url: "${yamlEscape(fm.canonical_url)}"`);
   }
+  if (fm.schema_types && fm.schema_types.length > 0) {
+    lines.push(`schema_types: [${fm.schema_types.map((t) => `"${yamlEscape(t)}"`).join(", ")}]`);
+  }
+  if (fm.speaker) lines.push(`speaker: "${yamlEscape(fm.speaker)}"`);
+  if (fm.date_published) lines.push(`date_published: "${yamlEscape(fm.date_published)}"`);
+  if (fm.series) lines.push(`series: "${yamlEscape(fm.series)}"`);
+  if (fm.event_start) lines.push(`event_start: "${yamlEscape(fm.event_start)}"`);
+  if (fm.event_location) lines.push(`event_location: "${yamlEscape(fm.event_location)}"`);
   lines.push("---", "");
   return lines.join("\n");
 }

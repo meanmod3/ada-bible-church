@@ -12,13 +12,19 @@
     "/cart",
     "/wp-admin",
     "/wp-login",
-    "/my-account",
+    "/wp-json",
+    "/feed",
+    "/comments/feed",
+    "/trackback",
     "/dashboard",
     "/profile",
     "/password",
     "/reset",
     "/register",
-    "/signup"
+    "/signup",
+    "/?p=",
+    "/?attachment_id=",
+    "/wp-content/uploads/wpforms/"
   ],
   "skipExtensions": [
     ".pdf", ".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg",
@@ -29,7 +35,8 @@
   "trackingParams": [
     "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
     "fbclid", "gclid", "msclkid", "mc_cid", "mc_eid",
-    "ref", "_ga", "yclid", "igshid"
+    "ref", "_ga", "yclid", "igshid",
+    "replytocom", "share", "_gl"
   ],
   "maxPages": 250,
   "maxDepth": 4,

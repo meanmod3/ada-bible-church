@@ -3,9 +3,20 @@ import { createHash } from "node:crypto";
 import { findMainContent, removeBoilerplate } from "./boilerplate.js";
 import { htmlToMarkdown } from "./markdown.js";
 import { resolveLink, isInternal } from "./urlUtils.js";
+import {
+  parseRobotsDirectives,
+  readRobotsMetaFromHtml,
+  extractJsonLd,
+  summarizeJsonLd,
+} from "./structuredData.js";
 import type { ExtractedContent } from "./types.js";
 
-export function extractContent(html: string, pageUrl: string, allowedHosts: string[]): ExtractedContent {
+export function extractContent(
+  html: string,
+  pageUrl: string,
+  allowedHosts: string[],
+  xRobotsTag: string | null = null,
+): ExtractedContent {
   const $ = cheerio.load(html);
 
   const title = ($("title").first().text() || $('meta[property="og:title"]').attr("content") || "").trim();
@@ -17,19 +28,30 @@ export function extractContent(html: string, pageUrl: string, allowedHosts: stri
   const canonical = $('link[rel="canonical"]').attr("href") || null;
   const canonicalUrl = canonical ? resolveLink(pageUrl, canonical) : null;
 
+  const metaContents = readRobotsMetaFromHtml($);
+  const robots = parseRobotsDirectives({ metaContents, xRobotsHeader: xRobotsTag });
+
+  // JSON-LD extraction must happen BEFORE we strip <script> tags via boilerplate.
+  const structured = summarizeJsonLd(extractJsonLd($));
+
   // Collect links BEFORE stripping nav/footer so we follow site navigation.
+  // Respect per-link rel=nofollow and page-level nofollow.
   const linkSet = new Set<string>();
   $("a[href]").each((_, el) => {
     const href = $(el).attr("href");
     if (!href) return;
+    const rel = ($(el).attr("rel") || "").toLowerCase();
+    if (rel.split(/\s+/).includes("nofollow")) return;
     const abs = resolveLink(pageUrl, href);
     if (abs) linkSet.add(abs);
   });
   const internal: string[] = [];
   const external: string[] = [];
-  for (const u of linkSet) {
-    if (isInternal(u, allowedHosts)) internal.push(u);
-    else if (/^https?:/i.test(u)) external.push(u);
+  if (!robots.nofollow) {
+    for (const u of linkSet) {
+      if (isInternal(u, allowedHosts)) internal.push(u);
+      else if (/^https?:/i.test(u)) external.push(u);
+    }
   }
 
   // Now strip boilerplate from a clone for the body extraction.
@@ -43,11 +65,13 @@ export function extractContent(html: string, pageUrl: string, allowedHosts: stri
     if (t) headings.push(t);
   });
 
-  // Count images with alt.
+  // Count images with / without alt.
   let imageAltCount = 0;
+  let imagesMissingAlt = 0;
   main.find("img").each((_, el) => {
     const alt = ($(el).attr("alt") || "").trim();
     if (alt) imageAltCount++;
+    else imagesMissingAlt++;
   });
 
   const hasTables = main.find("table").length > 0;
@@ -87,7 +111,10 @@ export function extractContent(html: string, pageUrl: string, allowedHosts: stri
     internalLinks: internal,
     externalLinks: external,
     imageAltCount,
+    imagesMissingAlt,
     hasTables,
     contentHash,
+    robots,
+    structured,
   };
 }

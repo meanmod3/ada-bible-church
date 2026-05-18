@@ -44,11 +44,15 @@ export function writeReports(opts: {
   lines.push(`- Start URL: ${report.start_url}`);
   lines.push(`- Started: ${report.crawl_started_at}`);
   lines.push(`- Finished: ${report.crawl_finished_at}`);
+  lines.push(`- Sitemaps fetched: ${report.sitemaps_fetched} (${report.sitemap_urls_discovered} URLs discovered)`);
   lines.push(`- Pages attempted: ${report.pages_attempted}`);
   lines.push(`- Pages saved: ${report.pages_successful}`);
   lines.push(`- Pages failed: ${report.pages_failed}`);
   lines.push(`- Pages skipped: ${report.pages_skipped}`);
+  lines.push(`- Pages skipped (noindex): ${report.pages_noindex_skipped}`);
+  lines.push(`- Pages skipped (canonical dup): ${report.canonical_dedup_skipped}`);
   lines.push(`- Duplicate bodies detected: ${report.duplicate_pages_detected}`);
+  lines.push(`- Retries (transient): ${report.retries_total}`);
   lines.push(`- robots.txt: ${report.robots_status}`);
   lines.push("");
 

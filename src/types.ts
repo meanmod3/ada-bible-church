@@ -45,11 +45,21 @@ export type ExtractedContent = {
   canonicalUrl: string | null;
   bodyMarkdown: string;
   headings: string[];
-  internalLinks: string[];
+  internalLinks: string[];   // already filtered for rel=nofollow
   externalLinks: string[];
   imageAltCount: number;
+  imagesMissingAlt: number;
   hasTables: boolean;
   contentHash: string;
+  robots: { noindex: boolean; nofollow: boolean };
+  structured: {
+    schema_types: string[];
+    speaker?: string;
+    date_published?: string;
+    series?: string;
+    event_start?: string;
+    event_location?: string;
+  };
 };
 
 export type LinkRecord = {
@@ -63,6 +73,9 @@ export type LinkRecord = {
   internal_links: string[];
   external_links: string[];
   skipped_reason?: string;
+  canonical_url?: string | null;
+  noindex?: boolean;
+  schema_types?: string[];
 };
 
 export type CrawlReport = {
@@ -73,8 +86,13 @@ export type CrawlReport = {
   pages_successful: number;
   pages_failed: number;
   pages_skipped: number;
+  pages_noindex_skipped: number;
   duplicate_pages_detected: number;
+  canonical_dedup_skipped: number;
   robots_status: "found" | "not_found" | "error" | "skipped";
+  sitemap_urls_discovered: number;
+  sitemaps_fetched: number;
+  retries_total: number;
   errors: Array<{ url: string; message: string }>;
   warnings: Array<{ url: string; message: string }>;
   config: CrawlerConfig;

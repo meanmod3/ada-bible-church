@@ -9,7 +9,7 @@
     "crawl:dry": "tsx src/index.ts --config config/ada-bible.config.json --dry-run",
     "crawl:test": "tsx src/index.ts --config config/ada-bible.config.json --max-pages 8 --max-depth 2",
     "clean:mirror": "tsx src/scripts/clean-mirror.ts",
-    "test:crawler": "tsx --test tests/urlUtils.test.ts tests/classifier.test.ts tests/markdown.test.ts tests/boilerplate.test.ts tests/writer.test.ts",
+    "test:crawler": "tsx --test tests/urlUtils.test.ts tests/classifier.test.ts tests/markdown.test.ts tests/boilerplate.test.ts tests/writer.test.ts tests/sitemap.test.ts tests/structuredData.test.ts",
     "audit": "tsx src/scripts/content-audit.ts",
     "install:browsers": "playwright install chromium"
   },

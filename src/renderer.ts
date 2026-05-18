@@ -36,30 +36,61 @@ export class Renderer {
     statusCode: number | null;
     html: string;
     finalUrl: string;
+    xRobotsTag: string | null;
+    retries: number;
   }> {
     if (!this.context) throw new Error("Renderer not started");
-    const page: Page = await this.context.newPage();
-    try {
-      const response = await page.goto(url, {
-        waitUntil: "domcontentloaded",
-        timeout: this.cfg.navigationTimeoutMs,
-      });
-      // Wait briefly for late-loading content (SPAs, hydration).
+    const maxAttempts = 3;
+    let attempt = 0;
+    let lastErr: unknown = null;
+    while (attempt < maxAttempts) {
+      attempt++;
+      const page: Page = await this.context.newPage();
       try {
-        await page.waitForLoadState("networkidle", { timeout: 8000 });
-      } catch {
-        // Some sites never reach networkidle; continue anyway.
+        const response = await page.goto(url, {
+          waitUntil: "domcontentloaded",
+          timeout: this.cfg.navigationTimeoutMs,
+        });
+        // Wait briefly for late-loading content (SPAs, hydration).
+        try {
+          await page.waitForLoadState("networkidle", { timeout: 8000 });
+        } catch {
+          // Some sites never reach networkidle; continue anyway.
+        }
+        const status = response?.status() ?? null;
+        // Backoff on rate-limit / server overload.
+        if (status === 429 || (status !== null && status >= 500 && status < 600)) {
+          if (attempt < maxAttempts) {
+            await page.close();
+            const wait = Math.min(30000, 2000 * 2 ** (attempt - 1));
+            console.warn(`[retry ${attempt}/${maxAttempts}] status=${status} backing off ${wait}ms — ${url}`);
+            await new Promise((r) => setTimeout(r, wait));
+            continue;
+          }
+        }
+        await this.dismissCookieBanners(page);
+        const html = await page.content();
+        const headers = response ? response.headers() : {};
+        const xRobotsTag = (headers["x-robots-tag"] || headers["X-Robots-Tag"] || null) as string | null;
+        return {
+          statusCode: status,
+          html,
+          finalUrl: page.url(),
+          xRobotsTag,
+          retries: attempt - 1,
+        };
+      } catch (err) {
+        lastErr = err;
+        if (attempt < maxAttempts) {
+          const wait = Math.min(15000, 1500 * 2 ** (attempt - 1));
+          console.warn(`[retry ${attempt}/${maxAttempts}] error backing off ${wait}ms — ${url}`);
+          await new Promise((r) => setTimeout(r, wait));
+        }
+      } finally {
+        if (!page.isClosed()) await page.close();
       }
-      await this.dismissCookieBanners(page);
-      const html = await page.content();
-      return {
-        statusCode: response?.status() ?? null,
-        html,
-        finalUrl: page.url(),
-      };
-    } finally {
-      await page.close();
     }
+    throw lastErr instanceof Error ? lastErr : new Error(String(lastErr));
   }
 
   private async dismissCookieBanners(page: Page): Promise<void> {
