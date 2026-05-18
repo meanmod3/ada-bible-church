@@ -2,7 +2,9 @@
 // XML parser: <loc> tags are the only things we care about and they always
 // contain raw URLs (no nested elements).
 
-const LOC_RE = /<loc>\s*([^<\s][^<]*?)\s*<\/loc>/gi;
+// Match <loc>...</loc> with optional CDATA wrapping.
+// AIO SEO / Yoast both wrap URLs in <![CDATA[...]]>.
+const LOC_RE = /<loc>\s*(?:<!\[CDATA\[\s*([^\]]+?)\s*\]\]>|([^<\s][^<]*?))\s*<\/loc>/gi;
 const SITEMAP_INDEX_RE = /<sitemapindex\b/i;
 
 export type SitemapResult = {
@@ -35,7 +37,8 @@ export function parseSitemap(body: string): SitemapResult {
   let m: RegExpExecArray | null;
   LOC_RE.lastIndex = 0;
   while ((m = LOC_RE.exec(body)) !== null) {
-    const raw = decodeXmlEntities(m[1]).trim();
+    // m[1] is the CDATA payload, m[2] is the bare text — exactly one matches per iteration.
+    const raw = decodeXmlEntities((m[1] ?? m[2] ?? "")).trim();
     if (raw) locs.push(raw);
   }
   if (SITEMAP_INDEX_RE.test(body)) {

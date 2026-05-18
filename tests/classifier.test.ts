@@ -43,6 +43,19 @@ test("jobs detected", () => {
   assert.equal(classifyUrl("https://www.adabible.org/careers"), "job");
 });
 
+test("hyphenated-suffix keywords match (regression: contact-us, watch-online, sermon-discussion-guide)", () => {
+  assert.equal(classifyUrl("https://www.adabible.org/contact-us"), "contact");
+  assert.equal(classifyUrl("https://www.adabible.org/watch-online"), "sermon_or_message");
+  assert.equal(classifyUrl("https://www.adabible.org/watch-resources"), "sermon_or_message");
+  assert.equal(classifyUrl("https://www.adabible.org/sermon-discussion-guide"), "sermon_or_message");
+  assert.equal(classifyUrl("https://www.adabible.org/youngadults"), "ministry");
+  assert.equal(classifyUrl("https://www.adabible.org/young-adults"), "ministry");
+});
+
+test("live page classified as sermon_or_message (watch live)", () => {
+  assert.equal(classifyUrl("https://www.adabible.org/live"), "sermon_or_message");
+});
+
 test("unknown falls back to general_page", () => {
   assert.equal(classifyUrl("https://www.adabible.org/some/random/thing"), "general_page");
 });

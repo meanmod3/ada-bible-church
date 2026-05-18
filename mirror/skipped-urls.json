@@ -46,5 +46,17 @@
     "internal_links": [],
     "external_links": [],
     "skipped_reason": "asset-extension"
+  },
+  {
+    "source_url": "https://www.adabible.org/wp-content/uploads/2021/07/WeBelieve2021.pdf",
+    "normalized_url": "https://www.adabible.org/wp-content/uploads/2021/07/WeBelieve2021.pdf",
+    "output_path": null,
+    "title": null,
+    "status_code": null,
+    "content_type": "skipped_asset",
+    "discovered_from": "https://www.adabible.org/visit/about-core-beliefs",
+    "internal_links": [],
+    "external_links": [],
+    "skipped_reason": "asset-extension"
   }
 ]

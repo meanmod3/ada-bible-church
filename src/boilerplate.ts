@@ -9,10 +9,16 @@ const STRIP_SELECTORS = [
   "nav",
   "header",
   "footer",
+  "form",            // forms are interactive — never content
+  "select",          // filter dropdowns leak as concatenated text
+  "option",
+  "input",
+  "button",          // standalone buttons rarely carry content we want
   "[role=navigation]",
   "[role=banner]",
   "[role=contentinfo]",
   "[role=search]",
+  "[role=dialog]",
   "[aria-label*='cookie' i]",
   "[aria-label*='consent' i]",
   "[class*='cookie' i]",
@@ -32,6 +38,9 @@ const STRIP_SELECTORS = [
   "[class*='social-icons' i]",
   "[class*='breadcrumb' i]",
   "[class*='skip-link' i]",
+  "[class*='search-form' i]",
+  "[class*='search-bar' i]",
+  "[class*='filter-bar' i]",
   ".sr-only",
   "[aria-hidden=true]",
 ];

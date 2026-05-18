@@ -51,6 +51,35 @@ test("htmlToMarkdown drops image with empty alt", () => {
   assert.equal(md.trim(), "");
 });
 
+test("htmlToMarkdown collapses underscore separators into HR", () => {
+  const md = htmlToMarkdown('<p>before</p><p>_____________________________</p><p>after</p>');
+  assert.match(md, /\n---\n/);
+});
+
+test("htmlToMarkdown inserts space between adjacent inline links", () => {
+  const md = htmlToMarkdown('<a href="/a">A</a><a href="/b">B</a>');
+  assert.match(md, /\[A\]\(\/a\) \[B\]\(\/b\)/);
+});
+
+test("htmlToMarkdown renders structured frontmatter (sermon)", () => {
+  const fm = renderFrontmatter({
+    source_url: "https://www.adabible.org/messages/hope",
+    title: "Hope",
+    description: "",
+    crawl_date: "2026-05-18",
+    content_type: "sermon_or_message",
+    depth: 2,
+    schema_types: ["Sermon"],
+    speaker: "Pastor Jeff",
+    series: "Acts",
+    date_published: "2026-04-13",
+  });
+  assert.match(fm, /schema_types: \["Sermon"\]/);
+  assert.match(fm, /speaker: "Pastor Jeff"/);
+  assert.match(fm, /series: "Acts"/);
+  assert.match(fm, /date_published: "2026-04-13"/);
+});
+
 test("buildMarkdownDocument concatenates frontmatter and body", () => {
   const doc = buildMarkdownDocument(
     {

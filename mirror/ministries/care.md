@@ -6,6 +6,8 @@ crawl_date: "2026-05-18"
 content_type: "ministry"
 depth: 1
 canonical_url: "https://www.adabible.org/care/"
+schema_types: ["BreadcrumbList", "ListItem", "Organization", "WebPage", "ImageObject", "WebSite", "PostalAddress", "ContactPoint"]
+date_published: "2016-11-02T14:07:51-04:00"
 ---
 
 # Care - Ada Bible Church

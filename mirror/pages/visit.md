@@ -6,6 +6,8 @@ crawl_date: "2026-05-18"
 content_type: "general_page"
 depth: 1
 canonical_url: "https://www.adabible.org/visit/"
+schema_types: ["BreadcrumbList", "ListItem", "Organization", "WebPage", "ImageObject", "WebSite", "PostalAddress", "ContactPoint"]
+date_published: "2016-10-17T14:07:18-04:00"
 ---
 
 # Visit Ada Bible Church

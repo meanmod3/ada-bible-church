@@ -34,7 +34,15 @@ td.addRule("dropEmptyLinks", {
 });
 
 export function htmlToMarkdown(html: string): string {
-  return td.turndown(html).replace(/\n{3,}/g, "\n\n").trim();
+  return td
+    .turndown(html)
+    .replace(/\n{3,}/g, "\n\n")
+    // Visual underscore separators (`____` or escaped `\_\_\_...`) → real HR.
+    .replace(/^(?:\\?_){4,}\s*$/gm, "---")
+    // Collapse runs of adjacent inline links (`)[` with no whitespace) by
+    // inserting a single space — happens when extracted from compact UI markup.
+    .replace(/\)\[/g, ") [")
+    .trim();
 }
 
 export type Frontmatter = {

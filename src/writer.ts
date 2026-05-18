@@ -4,13 +4,33 @@ import { classifyOutputSubdir } from "./classifier.js";
 import { slugFromUrl } from "./urlUtils.js";
 import type { PageClass } from "./types.js";
 
+// Map subdir → URL path prefixes whose leading segment is redundant when
+// the file already lives in that subdir. e.g. mirror/locations/{bella-vista}.md
+// instead of mirror/locations/locations_bella-vista.md.
+const SUBDIR_PREFIX_STRIP: Record<string, string[]> = {
+  locations: ["locations", "campuses", "campus"],
+  ministries: ["ministries"],
+  watch: ["watch", "messages", "sermons", "series"],
+  resources: ["beyond-the-weekend", "btw", "devotionals"],
+};
+
 export function outputPathFor(url: string, cls: PageClass, outputDir: string): string {
   const slug = slugFromUrl(url);
   if (cls === "homepage" || slug === "index") {
     return join(outputDir, "index.md");
   }
   const sub = classifyOutputSubdir(cls);
-  const safeSlug = slug.replace(/\//g, "_");
+  const segments = slug.split("/");
+  const strips = SUBDIR_PREFIX_STRIP[sub] ?? [];
+  // Strip when the leading segment is a section-prefix word. This covers both
+  // /locations/bella-vista (multi-segment) and /campuses (single-segment landing).
+  if (strips.includes(segments[0])) {
+    segments.shift();
+  }
+  if (segments.length === 0) {
+    return join(outputDir, sub, "index.md");
+  }
+  const safeSlug = segments.join("_");
   return join(outputDir, sub, `${safeSlug}.md`);
 }
 

@@ -26,6 +26,34 @@ test("parseSitemap treats sitemapindex as sub_sitemaps", () => {
   ]);
 });
 
+test("parseSitemap handles CDATA-wrapped <loc> (AIO SEO / Yoast convention)", () => {
+  const xml = `<?xml version="1.0"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc><![CDATA[https://www.adabible.org/sermon-sitemap.xml]]></loc>
+    <lastmod><![CDATA[2026-05-01]]></lastmod>
+  </sitemap>
+  <sitemap>
+    <loc><![CDATA[https://www.adabible.org/location-sitemap.xml]]></loc>
+  </sitemap>
+</sitemapindex>`;
+  const r = parseSitemap(xml);
+  assert.deepEqual(r.urls, []);
+  assert.deepEqual(r.sub_sitemaps, [
+    "https://www.adabible.org/sermon-sitemap.xml",
+    "https://www.adabible.org/location-sitemap.xml",
+  ]);
+});
+
+test("parseSitemap handles mixed CDATA and bare <loc>", () => {
+  const xml = `<urlset>
+    <url><loc><![CDATA[https://a/x]]></loc></url>
+    <url><loc>https://a/y</loc></url>
+  </urlset>`;
+  const r = parseSitemap(xml);
+  assert.deepEqual(r.urls, ["https://a/x", "https://a/y"]);
+});
+
 test("parseSitemap decodes XML entities", () => {
   const xml = `<urlset><url><loc>https://www.adabible.org/foo?bar=1&amp;baz=2</loc></url></urlset>`;
   const r = parseSitemap(xml);

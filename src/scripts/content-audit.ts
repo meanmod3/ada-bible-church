@@ -79,8 +79,16 @@ for (const sec of SECTIONS) {
 lines.push("## Local SEO & AI-search readiness", "");
 const homepages = successful.filter((l) => l.content_type === "homepage");
 const homepage = homepages[0];
+const withSchema = successful.filter((l) => (l.schema_types?.length ?? 0) > 0);
+const sermons = successful.filter((l) => l.content_type === "sermon_or_message");
+const sermonsWithMeta = sermons.filter((l) => (l.schema_types ?? []).some((t) => /sermon|event|video|article/i.test(t)));
+const noindexFlagged = links.filter((l) => l.noindex).length;
 lines.push(`- Homepage indexed: ${homepage ? "yes" : "no"} (${homepage?.source_url || "—"})`);
-lines.push(`- Pages with a meta description: see \`links.json\` (\`title\` field) — confirm against \`mirror/index.md\`.`);
+lines.push(`- Sitemap-driven discovery: ${report.sitemaps_fetched} sitemaps fetched / ${report.sitemap_urls_discovered} URLs surfaced`);
+lines.push(`- Pages with JSON-LD structured data: ${withSchema.length}/${successful.length}`);
+lines.push(`- Sermons with rich Schema.org metadata (Sermon/Event/Video/Article): ${sermonsWithMeta.length}/${sermons.length || 0}`);
+lines.push(`- Pages with noindex (skipped from mirror): ${noindexFlagged + report.pages_noindex_skipped}`);
+lines.push(`- Pages with canonical-duplicate skip: ${report.canonical_dedup_skipped}`);
 lines.push(`- Total internal links discovered: ${successful.reduce((acc, l) => acc + l.internal_links.length, 0)}`);
 lines.push(`- Average internal-link fan-out per page: ${successful.length ? (successful.reduce((acc, l) => acc + l.internal_links.length, 0) / successful.length).toFixed(1) : 0}`);
 lines.push(`- Pages duplicate-body flagged: ${report.duplicate_pages_detected}`);

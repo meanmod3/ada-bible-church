@@ -1,16 +1,21 @@
 import type { PageClass } from "./types.js";
 
+// Boundary `(?:[\/\-]|$)` lets keywords match when followed by either `/`,
+// end-of-path, OR `-` (e.g. /contact-us, /watch-online, /sermon-discussion-guide).
+const B = "(?:[\\/\\-]|$)";
 const PATTERNS: Array<{ re: RegExp; cls: PageClass }> = [
   { re: /^\/?$/, cls: "homepage" },
-  { re: /\/locations?(\/|$)/i, cls: "location" },
-  { re: /\/campus(es)?(\/|$)/i, cls: "location" },
-  { re: /\/(ministries|ministry|men|women|kids?|children|students?|singles?|marriage|small-groups|care|missions|family)(\/|$)/i, cls: "ministry" },
-  { re: /\/(messages?|sermons?|series|watch|talks?|teaching|podcasts?)(\/|$)/i, cls: "sermon_or_message" },
-  { re: /\/(devotionals?|beyond-the-weekend|btw|daily-reading|guide)(\/|$)/i, cls: "devotional" },
-  { re: /\/(events?|calendar|sign-?up)(\/|$)/i, cls: "event" },
-  { re: /\/(giving?|give|tithe|donate?|generosity)(\/|$)/i, cls: "giving" },
-  { re: /\/(contact|connect|get-in-touch)(\/|$)/i, cls: "contact" },
-  { re: /\/(jobs?|careers?|employment|hiring|work-with-us)(\/|$)/i, cls: "job" },
+  { re: new RegExp(`\\/locations?${B}`, "i"), cls: "location" },
+  { re: new RegExp(`\\/campus(?:es)?${B}`, "i"), cls: "location" },
+  { re: new RegExp(`\\/(?:ministries|ministry|men|women|kids?|children|students?|singles?|marriage|small-groups|care|missions|family|youngadults|young-adults)${B}`, "i"), cls: "ministry" },
+  // Sermon / message / watch / podcast — must come BEFORE devotional to avoid
+  // /sermon-discussion-guide being misrouted as "devotional" via "guide".
+  { re: new RegExp(`\\/(?:messages?|sermons?|series|watch|talks?|teaching|podcasts?|live)${B}`, "i"), cls: "sermon_or_message" },
+  { re: new RegExp(`\\/(?:devotionals?|beyond-the-weekend|btw|daily-reading)${B}`, "i"), cls: "devotional" },
+  { re: new RegExp(`\\/(?:events?|calendar|sign-?up)${B}`, "i"), cls: "event" },
+  { re: new RegExp(`\\/(?:giving?|give|tithe|donate?|generosity)${B}`, "i"), cls: "giving" },
+  { re: new RegExp(`\\/(?:contact|connect|get-in-touch)${B}`, "i"), cls: "contact" },
+  { re: new RegExp(`\\/(?:jobs?|careers?|employment|hiring|work-with-us)${B}`, "i"), cls: "job" },
 ];
 
 export function classifyPath(pathname: string): PageClass {
