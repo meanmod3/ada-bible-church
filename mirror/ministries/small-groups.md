@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/small-groups"
 title: "Small Groups - Ada Bible Church"
 description: "Join a small groups circle to share life, pursue God and invest in others."
-crawl_date: "2026-05-18"
+crawl_date: "2026-05-19"
 content_type: "ministry"
 depth: 1
 canonical_url: "https://www.adabible.org/small-groups/"
@@ -18,7 +18,7 @@ date_published: "2016-11-02T14:08:04-04:00"
 
 Join a small groups circle to share life, pursue God and invest in others.
 
-[Why Small Groups](https://www.adabible.org/small-groups/#first-section)[Join a Group](https://www.adabible.org/small-groups/#second-section)[Small Group Values](https://www.adabible.org/small-groups/#highlights)[Leader Resources](https://www.adabible.org/leader-resources/)
+[Why Small Groups](https://www.adabible.org/small-groups/#first-section) [Join a Group](https://www.adabible.org/small-groups/#second-section) [Small Group Values](https://www.adabible.org/small-groups/#highlights) [Leader Resources](https://www.adabible.org/leader-resources/)
 
 ### Why Small Groups
 

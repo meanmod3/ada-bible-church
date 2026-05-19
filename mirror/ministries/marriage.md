@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/marriage"
 title: "Marriage - Ada Bible Church"
 description: ""
-crawl_date: "2026-05-18"
+crawl_date: "2026-05-19"
 content_type: "ministry"
 depth: 1
 canonical_url: "https://www.adabible.org/marriage/"
@@ -14,7 +14,7 @@ date_published: "2025-11-17T15:22:35-05:00"
 
 ## Marriage
 
-[Pre-Marriage/Wedding](https://www.adabible.org/marriage/#second-section)[Married](https://www.adabible.org/marriage/#first-section)[Events](https://www.adabible.org/marriage/#highlights)[FAQs](https://www.adabible.org/marriage/#faqs)
+[Pre-Marriage/Wedding](https://www.adabible.org/marriage/#second-section) [Married](https://www.adabible.org/marriage/#first-section) [Events](https://www.adabible.org/marriage/#highlights) [FAQs](https://www.adabible.org/marriage/#faqs)
 
 ### Ada Bible Marriage Ministry
 

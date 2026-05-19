@@ -15,6 +15,7 @@ export type CrawlerConfig = {
   saveRawHtml: boolean;
   downloadImages: boolean;
   respectRobotsTxt: boolean;
+  prioritySeeds: string[];
 };
 
 export type PageClass =

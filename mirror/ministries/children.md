@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/children"
 title: "Children’s Ministry - Ada Bible Church"
 description: "We partner with parents to help children embrace God's love. Learn to follow Jesus. Serve others."
-crawl_date: "2026-05-18"
+crawl_date: "2026-05-19"
 content_type: "ministry"
 depth: 1
 canonical_url: "https://www.adabible.org/children/"
@@ -19,7 +19,7 @@ date_published: "2016-11-02T14:00:28-04:00"
 We partner with parents to help children embrace God’s love.  
 Learn to follow Jesus. Serve others.
 
-[Safety](https://www.adabible.org/children/#second-section)[Our Focus](https://www.adabible.org/children/#highlights)[The Latest](https://www.adabible.org/children/#latest)[FAQ](https://www.adabible.org/children/#faqs)
+[Safety](https://www.adabible.org/children/#second-section) [Our Focus](https://www.adabible.org/children/#highlights) [The Latest](https://www.adabible.org/children/#latest) [FAQ](https://www.adabible.org/children/#faqs)
 
 ### Values
 

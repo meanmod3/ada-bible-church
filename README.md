@@ -73,6 +73,7 @@ Example: `npm run crawl -- --max-pages 50 --max-depth 3 --delay 2000`
 | `saveRawHtml`         | If `true`, also dumps raw HTML to `mirror/raw/` (off by default).                      |
 | `downloadImages`      | If `true`, would download images (currently disabled — alt text only).                 |
 | `respectRobotsTxt`    | If `true`, fetches `robots.txt` and skips Disallow paths for User-agent `*`.           |
+| `prioritySeeds`       | URLs enqueued FIRST, before sitemap content. Guarantees coverage of visitor-journey / giving / campus / ministry landing pages even when the page cap is low. |
 
 ## Output layout
 
@@ -204,6 +205,16 @@ will flag almost every section as MISSING. For a real gap assessment, run a
 full `npm run crawl` first.
 
 ---
+
+## Iteration history
+
+See [LEARNINGS.md](LEARNINGS.md) for the full bug-find / fix log across 6
+iterations — sitemap CDATA quirks, the maxPages counter bug that capped
+crawls at half the requested size, classification gaps on flat-URL sites,
+boilerplate that smuggled `<select>/<option>` text into Markdown, and the
+JSON-LD-based classification upgrades that turned a near-monoculture of
+`general_page` into a balanced cross-section of sermons, devotionals,
+locations, ministries, and jobs.
 
 ## Project boundary
 

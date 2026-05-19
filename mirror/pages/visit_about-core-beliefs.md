@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/visit/about-core-beliefs"
 title: "About - Ada Bible Church"
 description: ""
-crawl_date: "2026-05-18"
+crawl_date: "2026-05-19"
 content_type: "general_page"
 depth: 1
 canonical_url: "https://www.adabible.org/visit/about-core-beliefs/"
@@ -16,7 +16,7 @@ date_published: "2016-11-09T15:16:59-05:00"
 
 ## About Ada Bible
 
-[Plan Your Visit](https://www.adabible.org/visit/)[We Believe](https://www.adabible.org/visit/about-core-beliefs/#we-believe)[Staff Leadership](https://www.adabible.org/visit/about-core-beliefs/#leadership)[History of Ada Bible](https://www.adabible.org/history/)
+[Plan Your Visit](https://www.adabible.org/visit/) [We Believe](https://www.adabible.org/visit/about-core-beliefs/#we-believe) [Staff Leadership](https://www.adabible.org/visit/about-core-beliefs/#leadership) [History of Ada Bible](https://www.adabible.org/history/)
 
 ### WELCOME
 

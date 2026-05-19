@@ -29,6 +29,7 @@ const cfg: CrawlerConfig = {
   saveRawHtml: false,
   downloadImages: false,
   respectRobotsTxt: false,
+  prioritySeeds: [],
 };
 
 test("normalizeUrl strips trailing slash on non-root paths", () => {

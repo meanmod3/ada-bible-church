@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/missions"
 title: "Missions - Ada Bible Church"
 description: "The Local Church is the Hope of the World!"
-crawl_date: "2026-05-18"
+crawl_date: "2026-05-19"
 content_type: "ministry"
 depth: 1
 canonical_url: "https://www.adabible.org/missions/"
@@ -16,7 +16,7 @@ date_published: "2018-12-17T18:17:46-05:00"
 
 The Local Church is the Hope of the World!
 
-[Showing Compassion](https://www.adabible.org/missions/#first-section)[Supporting Churches](https://www.adabible.org/missions/#second-section)[Opportunities](https://www.adabible.org/missions/#highlights)
+[Showing Compassion](https://www.adabible.org/missions/#first-section) [Supporting Churches](https://www.adabible.org/missions/#second-section) [Opportunities](https://www.adabible.org/missions/#highlights)
 
 ### Showing Compassion
 
@@ -44,7 +44,7 @@ Serving others helps us grow in our own relationship with Christ, strengthens ou
 
 Motivated by the love of Christ, Alpha Grand Rapids (AGR) promotes abundant life by providing holistic services to women and men affected by unplanned pregnancy.
 
-[Serve](https://alphagrandrapids.org/get-involved/)[View Website](https://alphagrandrapids.org/)
+[Serve](https://alphagrandrapids.org/get-involved/) [View Website](https://alphagrandrapids.org/)
 
 ### Grand Rapids Dream Center
 
@@ -60,7 +60,7 @@ As a faith-based organization, Hand2Hand intentionally partners a local church
 
 Together, we can eliminate weekend childhood hunger in West Michigan! #WeAreHand2Hand
 
-[Serve](https://www.adabible.org/hand2hand/)[View Website](https://h2hkids.org/)
+[Serve](https://www.adabible.org/hand2hand/) [View Website](https://h2hkids.org/)
 
 ### ICCF – Community Homes
 
@@ -72,7 +72,7 @@ ICCF provides housing opportunities and services that encourage family responsib
 -   Offering childcare
 -   Adopting an apartment
 
-[Serve](mailto:missions@adabible.org)[View Website](https://iccf.org/volunteer/)
+[Serve](mailto:missions@adabible.org) [View Website](https://iccf.org/volunteer/)
 
 ### In the Image
 
@@ -98,13 +98,13 @@ Mel Trotter provides programming for those that are hungry and homeless. They ha
 -   Tutor, men’s recreation supervisor
 -   Lead men or women’s groups/classes
 
-[Serve](https://www.meltrotter.org/get-involved/volunteer/)[View Website](http://www.meltrotter.org/home)
+[Serve](https://www.meltrotter.org/get-involved/volunteer/) [View Website](http://www.meltrotter.org/home)
 
 ### New City Kids
 
 New City Kids offers after-school programming for local low-income youth. Children and teens get a chance to explore music and academics in a creative and fun environment. Though there are many challenges of urban life, especially for youth, these programs give children a safe place to feel and hear that they are valued and loved. They need volunteers for meals, Work Days, Teen Tutoring, After school tutoring.
 
-[Serve](https://newcitykids.org/volunteergr/)[View Website](https://www.newcitykids.org/)
+[Serve](https://newcitykids.org/volunteergr/) [View Website](https://www.newcitykids.org/)
 
 ### North Kent Connect
 
@@ -116,26 +116,26 @@ North Kent Connect is a Christian organization committed to improving the lives 
 
 PRC Defends un-born children, meets needs of those unprepared for pregnancy, helps heal lives traumatized by abortion, and challenges people to embrace a biblical view of sexuality.
 
-[Serve](https://prcforlife.org/join-us/volunteer/)[View Website](http://www.prcforlife.org/)
+[Serve](https://prcforlife.org/join-us/volunteer/) [View Website](http://www.prcforlife.org/)
 
 ### Reach the Forgotten Jail Ministry
 
 RTF believes in the redemption and restoration of inmates through Jesus Christ.  
 As the largest jail-focused ministry in the U.S., we empower chaplains and volunteers to share hope and salvation with the “forgotten” women and men incarcerated in Michigan’s county jails.
 
-[Serve](https://jailministry.org/get-involved/)[View Website](https://jailministry.org/)
+[Serve](https://jailministry.org/get-involved/) [View Website](https://jailministry.org/)
 
 ### Storehouse
 
 Storehouse connects millions of dollars in corporate product donations to the needs of nonprofits and schools.
 
-[Serve](https://www.storehousemi.org/get-involved/)[View Website](https://www.storehousemi.org/)
+[Serve](https://www.storehousemi.org/get-involved/) [View Website](https://www.storehousemi.org/)
 
 ### Urban Family Ministries
 
 To serve as a safe haven for families and youth by developing a community in the heart of urban Grand Rapids which provides a place for Christ-centered lives and skills to be developed. We build relationships in an environment of grace while raising up community leaders.
 
-[Serve](https://www.urbanfamilyministries.org/donate/)[View Website](https://www.urbanfamilyministries.org/)
+[Serve](https://www.urbanfamilyministries.org/donate/) [View Website](https://www.urbanfamilyministries.org/)
 
 ### Unknown Nations
 
@@ -155,13 +155,13 @@ By volunteering with select Legacy Thrift stores that directly support the minis
 
 Volunteers In Service mission is to help the Christian community answer the call to serve with an open mind and a ready heart. Their purpose is to help West Michigan churches witness Christ’s love in action. They help individuals, churches, deacons, small group leaders, and other church leaders discover the gifts of discipleship through training, resources, and volunteer opportunities.
 
-[Serve](https://visgr.org/how-to-help/volunteer.html)[View Website](http://www.visgr.org/)
+[Serve](https://visgr.org/how-to-help/volunteer.html) [View Website](http://www.visgr.org/)
 
 ### Wedgwood Christian Services
 
 Extending God’s love to youth, adults, and families through professional counseling and educational services. Our goal is to support and help restore the physical, social, intellectual, emotional, and spiritual well-being of children, adults, and families in our community.
 
-[Serve](https://www.wedgwood.org/get-involved/)[View Website](http://www.wedgwood.org/)
+[Serve](https://www.wedgwood.org/get-involved/) [View Website](http://www.wedgwood.org/)
 
 ### FAQ's
 

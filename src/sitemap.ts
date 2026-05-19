@@ -67,30 +67,37 @@ export function extractSitemapUrlsFromRobots(robotsBody: string | null): string[
   return out;
 }
 
+export type SitemapDiscovery = {
+  urls: string[];                          // round-robin interleaved across sources
+  by_source: Map<string, string[]>;        // source sitemap url → its url list
+  url_source: Map<string, string>;         // url → source sitemap url
+  fetched_sitemaps: number;
+};
+
 export async function discoverFromSitemaps(opts: {
   robotsBody: string | null;
   startUrl: string;
   userAgent: string;
   maxSubSitemaps?: number;
   maxUrls?: number;
-}): Promise<{ urls: string[]; fetched_sitemaps: number }> {
+}): Promise<SitemapDiscovery> {
   const { robotsBody, startUrl, userAgent } = opts;
   const maxSub = opts.maxSubSitemaps ?? 50;
   const maxUrls = opts.maxUrls ?? 5000;
 
   const seeds = new Set<string>(extractSitemapUrlsFromRobots(robotsBody));
-  // Fallback to conventional names if robots didn't list them.
   if (seeds.size === 0) {
     seeds.add(new URL("/sitemap.xml", startUrl).toString());
     seeds.add(new URL("/sitemap_index.xml", startUrl).toString());
   }
 
-  const allUrls = new Set<string>();
+  const bySource = new Map<string, string[]>();
+  const urlSource = new Map<string, string>();
   const seenSitemaps = new Set<string>();
   const queue = [...seeds];
   let fetched = 0;
 
-  while (queue.length > 0 && fetched < maxSub && allUrls.size < maxUrls) {
+  while (queue.length > 0 && fetched < maxSub) {
     const next = queue.shift()!;
     if (seenSitemaps.has(next)) continue;
     seenSitemaps.add(next);
@@ -98,14 +105,54 @@ export async function discoverFromSitemaps(opts: {
     if (r.status !== "ok" || !r.body) continue;
     fetched++;
     const parsed = parseSitemap(r.body);
-    for (const u of parsed.urls) {
-      allUrls.add(u);
-      if (allUrls.size >= maxUrls) break;
+    if (parsed.urls.length > 0) {
+      const dedup: string[] = [];
+      for (const u of parsed.urls) {
+        if (!urlSource.has(u)) {
+          urlSource.set(u, next);
+          dedup.push(u);
+        }
+      }
+      if (dedup.length > 0) bySource.set(next, dedup);
     }
     for (const s of parsed.sub_sitemaps) {
       if (!seenSitemaps.has(s)) queue.push(s);
     }
   }
 
-  return { urls: Array.from(allUrls), fetched_sitemaps: fetched };
+  // Round-robin interleave: take 1 url from each source in turn, then next, …
+  // This guarantees diversity in coverage when maxPages is small relative to
+  // the universe of URLs.
+  const interleaved: string[] = [];
+  const cursors = new Map<string, number>();
+  for (const k of bySource.keys()) cursors.set(k, 0);
+  let progressed = true;
+  while (progressed && interleaved.length < maxUrls) {
+    progressed = false;
+    for (const [src, list] of bySource) {
+      const cursor = cursors.get(src)!;
+      if (cursor < list.length) {
+        interleaved.push(list[cursor]);
+        cursors.set(src, cursor + 1);
+        progressed = true;
+        if (interleaved.length >= maxUrls) break;
+      }
+    }
+  }
+
+  return { urls: interleaved, by_source: bySource, url_source: urlSource, fetched_sitemaps: fetched };
 }
+
+// Map a sitemap source URL to a PageClass. Ada Bible (WordPress + AIO SEO)
+// publishes one sitemap per content type — exactly what we need.
+export function classifySitemapSource(sourceUrl: string): string | null {
+  const name = sourceUrl.toLowerCase();
+  if (name.includes("sermon-sitemap") || name.includes("series-sitemap")) return "sermon_or_message";
+  if (name.includes("location-sitemap")) return "location";
+  if (name.includes("ministry-sitemap") || name.includes("ministry_categories")) return "ministry";
+  if (name.includes("btw_") || name.includes("beyond-the-weekend")) return "devotional";
+  if (name.includes("job") || name.includes("ada_job")) return "job";
+  if (name.includes("team-sitemap")) return "general_page"; // staff bios — keep general
+  return null;
+}
+

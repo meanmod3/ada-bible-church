@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/care"
 title: "Care - Ada Bible Church"
 description: "The Care Support Team helps people, in all phases of life, have a better relationship with God and others."
-crawl_date: "2026-05-18"
+crawl_date: "2026-05-19"
 content_type: "ministry"
 depth: 1
 canonical_url: "https://www.adabible.org/care/"
@@ -16,7 +16,7 @@ date_published: "2016-11-02T14:07:51-04:00"
 
 The Care Support Team helps people, in all phases of life, have a better relationship with God and others.
 
-[Care & Counsel](https://www.adabible.org/care/#first-section) [Weddings](https://www.adabible.org/care/#second-section)[Prayer Requests](https://my.adabible.org/page/1242)[Finance, Prayer & Meals](https://www.adabible.org/care/#highlights)
+[Care & Counsel](https://www.adabible.org/care/#first-section) [Weddings](https://www.adabible.org/care/#second-section) [Prayer Requests](https://my.adabible.org/page/1242) [Finance, Prayer & Meals](https://www.adabible.org/care/#highlights)
 
 ### Care & Counseling
 

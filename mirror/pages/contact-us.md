@@ -2,8 +2,8 @@
 source_url: "https://www.adabible.org/contact-us"
 title: "Contact Us - Ada Bible Church"
 description: "Have questions? We would love to connect you with someone who can answer them. Contact our friendly office staff will help you find the right person to answer any questions you might have about Ada Bible, our beliefs, our ministries, jobs and how to signup to attend an event."
-crawl_date: "2026-05-18"
-content_type: "general_page"
+crawl_date: "2026-05-19"
+content_type: "contact"
 depth: 1
 canonical_url: "https://www.adabible.org/contact-us/"
 schema_types: ["BreadcrumbList", "ListItem", "Organization", "WebPage", "ImageObject", "WebSite", "PostalAddress", "ContactPoint"]
@@ -29,13 +29,3 @@ Have questions? We would love to connect you with someone who can answer them. O
 #### [info@adabible.org](mailto:info@adabible.org)
 
 ### Reach Out to Us
-
-Please enable JavaScript in your browser to complete this form.
-
-Name 
-
-Email 
-
-Message
-
-Send Message![Loading](https://www.adabible.org/wp-content/plugins/wpforms/assets/images/submit-spin.svg)

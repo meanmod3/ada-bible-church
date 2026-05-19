@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/singles"
 title: "Singles - Ada Bible Church"
 description: ""
-crawl_date: "2026-05-18"
+crawl_date: "2026-05-19"
 content_type: "ministry"
 depth: 1
 canonical_url: "https://www.adabible.org/singles/"
@@ -16,7 +16,7 @@ date_published: "2022-02-28T16:19:09-05:00"
 
 ## Singles
 
-[Who we are](https://www.adabible.org/singles/#first-section)[Contact us](mailto:singles@adabible.org)
+[Who we are](https://www.adabible.org/singles/#first-section) [Contact us](mailto:singles@adabible.org)
 
 ### Singles Ministry
 

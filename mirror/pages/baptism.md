@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/baptism"
 title: "Baptism - Ada Bible Church"
 description: "What is baptism? Baptism is an outward expression of an inward change that has taken place in our lives after we have placed our faith and trust in Christ. Lowering into the water symbolizes dying to your old life without God. You are then raised to a new life living like the Christ. Symbolizes your new"
-crawl_date: "2026-05-18"
+crawl_date: "2026-05-19"
 content_type: "general_page"
 depth: 1
 canonical_url: "https://www.adabible.org/next-steps/baptism/"

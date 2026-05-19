@@ -30,6 +30,7 @@ export function loadConfig(path: string): CrawlerConfig {
     saveRawHtml: parsed.saveRawHtml ?? false,
     downloadImages: parsed.downloadImages ?? false,
     respectRobotsTxt: parsed.respectRobotsTxt ?? true,
+    prioritySeeds: parsed.prioritySeeds ?? [],
   };
 }
 

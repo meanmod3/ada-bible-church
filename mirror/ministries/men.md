@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/men"
 title: "Mens Ministry - Ada Bible Church"
 description: "Jesus wants to be a part of every area in a man's life. He wants to pour through us as we work, play, love and live."
-crawl_date: "2026-05-18"
+crawl_date: "2026-05-19"
 content_type: "ministry"
 depth: 1
 canonical_url: "https://www.adabible.org/men/"

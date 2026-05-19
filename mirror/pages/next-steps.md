@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/next-steps"
 title: "Next Steps - Ada Bible Church"
 description: "We are all moving in a direction. Some of us with a lot of purpose, while others are still trying to figure things out. All of us have a NEXT STEP in our spiritual journey — whether we are just learning about Jesus or have attended church all our life. Visit Ada Bible Church now."
-crawl_date: "2026-05-18"
+crawl_date: "2026-05-19"
 content_type: "general_page"
 depth: 1
 canonical_url: "https://www.adabible.org/next-steps/"
@@ -24,7 +24,7 @@ Curious about Ada Bible?
 
 Learn More Here
 
-](https://my.adabible.org/discover-ada)[
+](https://my.adabible.org/discover-ada) [
 
 ### Explore Groups
 
@@ -32,7 +32,7 @@ Explore Groups
 
 Learn More
 
-](https://my.adabible.org/explore-groups)[
+](https://my.adabible.org/explore-groups) [
 
 ### Join A Small Group
 
@@ -40,7 +40,7 @@ Learn more about small groups or find your next group.
 
 Learn More
 
-](https://my.adabible.org/page/838)[
+](https://my.adabible.org/page/838) [
 
 ### Baptism
 
@@ -48,7 +48,7 @@ Interested in being baptized?
 
 Learn More
 
-](https://www.adabible.org/baptism/)[
+](https://www.adabible.org/baptism/) [
 
 ### Become a Believer
 
@@ -56,7 +56,7 @@ Have questions about starting a relationship with Jesus?
 
 Start the Conversation
 
-](https://my.adabible.org/default.aspx?page=4145)[
+](https://my.adabible.org/default.aspx?page=4145) [
 
 ### Serving
 
@@ -64,7 +64,7 @@ God created, gifted and called us to serve.
 
 Learn More
 
-](https://www.adabible.org/serving)[
+](https://www.adabible.org/serving) [
 
 ### Membership
 

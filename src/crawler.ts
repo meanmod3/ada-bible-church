@@ -7,7 +7,7 @@ import { filterUrl, normalizeUrl } from "./urlUtils.js";
 import { outputPathFor, writeMarkdown, writeRawHtml } from "./writer.js";
 import { buildMarkdownDocument } from "./markdown.js";
 import { fetchRobotsStatus, isDisallowedByRobots } from "./robots.js";
-import { discoverFromSitemaps } from "./sitemap.js";
+import { classifySitemapSource, discoverFromSitemaps } from "./sitemap.js";
 import { writeReports } from "./reporter.js";
 import type {
   CrawlReport,
@@ -16,6 +16,41 @@ import type {
   PageClass,
   QueueItem,
 } from "./types.js";
+
+// Upgrade a URL-pattern-based classification using JSON-LD @type signals.
+// E.g. a flat URL like /youaskedforit on adabible.org carries @type="WebPage"
+// but its sermon-sitemap source AND its CreativeWorkSeries schema reveal it's
+// really a sermon series. The order of precedence:
+//   1. URL pattern (strongest when paths are hierarchical)
+//   2. Sitemap source (strongest signal on flat-URL sites)
+//   3. JSON-LD @type (refines general_page)
+function refineClassification(
+  urlCls: PageClass,
+  sitemapCls: string | null,
+  schemaTypes: string[],
+): PageClass {
+  // Sitemap source: only override when URL says general_page (don't downgrade
+  // a stronger URL match like /locations/ada to a vague sitemap class).
+  if (urlCls === "general_page" && sitemapCls) {
+    return sitemapCls as PageClass;
+  }
+  // Schema-based refinement.
+  if (urlCls === "general_page" && schemaTypes.length > 0) {
+    const tset = schemaTypes.map((t) => t.toLowerCase());
+    if (tset.some((t) => t.includes("sermon") || t === "videoobject" || t === "podcastepisode")) {
+      return "sermon_or_message";
+    }
+    if (tset.some((t) => t === "event")) return "event";
+    if (tset.some((t) => t === "jobposting")) return "job";
+    if (tset.some((t) => t === "place" || t === "localbusiness" || t === "religiousorganization")) {
+      return "location";
+    }
+    if (tset.some((t) => t === "blogposting" || t === "article")) {
+      return "devotional";
+    }
+  }
+  return urlCls;
+}
 
 export async function runCrawl(cfg: CrawlerConfig, dryRun: boolean): Promise<void> {
   const startedAt = new Date().toISOString();
@@ -55,11 +90,30 @@ export async function runCrawl(cfg: CrawlerConfig, dryRun: boolean): Promise<voi
   const startNorm = normalizeUrl(cfg.startUrl, cfg.trackingParams);
   queue.enqueue({ url: startNorm, depth: 0, discoveredFrom: null });
 
-  for (const u of sitemapResult.urls) {
+  // Priority seeds enqueued BEFORE sitemap content so guaranteed-coverage
+  // landing pages (visit/contact/giving/campuses/ministries) are never starved.
+  let prioritySeedsAccepted = 0;
+  for (const u of cfg.prioritySeeds) {
     const norm = normalizeUrl(u, cfg.trackingParams);
     const f = filterUrl(norm, cfg);
     if (!f.ok) continue;
-    queue.enqueue({ url: norm, depth: 1, discoveredFrom: "sitemap" });
+    if (queue.enqueue({ url: norm, depth: 1, discoveredFrom: "priority-seed" })) {
+      prioritySeedsAccepted++;
+    }
+  }
+  if (prioritySeedsAccepted > 0) {
+    console.log(`[priority-seeds] ${prioritySeedsAccepted} URLs enqueued`);
+  }
+
+  // Per-URL sitemap source for classification override on flat-URL sites.
+  const normToSource = new Map<string, string>();
+  for (const u of sitemapResult.urls) {
+    const norm = normalizeUrl(u, cfg.trackingParams);
+    const src = sitemapResult.url_source.get(u);
+    if (src) normToSource.set(norm, src);
+    const f = filterUrl(norm, cfg);
+    if (!f.ok) continue;
+    queue.enqueue({ url: norm, depth: 1, discoveredFrom: src || "sitemap" });
   }
 
   // Dry-run still renders so we can discover real links — we just skip writes.
@@ -71,7 +125,10 @@ export async function runCrawl(cfg: CrawlerConfig, dryRun: boolean): Promise<voi
     while (true) {
       const item = queue.dequeue();
       if (!item) break;
-      if (queue.visitedCount() >= cfg.maxPages) break;
+      // Cap by pages actually ATTEMPTED, not by the dedup-set size.
+      // The dedup set is inflated by filtered link counts which previously
+      // terminated the crawl prematurely.
+      if (pagesSuccessful + pagesFailed >= cfg.maxPages) break;
       if (queue.hasVisited(item.url)) continue;
       queue.markVisited(item.url);
 
@@ -87,8 +144,12 @@ export async function runCrawl(cfg: CrawlerConfig, dryRun: boolean): Promise<voi
         continue;
       }
 
-      const cls = classifyUrl(item.url);
-      console.log(`[crawl ${pagesSuccessful + 1}/${cfg.maxPages}] depth=${item.depth} cls=${cls} ${item.url}`);
+      const urlCls = classifyUrl(item.url);
+      const sitemapSource = normToSource.get(item.url) || null;
+      const sitemapCls = sitemapSource ? classifySitemapSource(sitemapSource) : null;
+      // We don't have JSON-LD yet — refine again after extraction.
+      const provisionalCls = refineClassification(urlCls, sitemapCls, []);
+      console.log(`[crawl ${pagesSuccessful + 1}/${cfg.maxPages}] depth=${item.depth} cls=${provisionalCls} ${item.url}`);
 
       try {
         const fetchResult = await renderer.fetch(item.url);
@@ -98,7 +159,7 @@ export async function runCrawl(cfg: CrawlerConfig, dryRun: boolean): Promise<voi
         // Skip if final HTTP status is an error.
         if (statusCode !== null && statusCode >= 400) {
           warnings.push({ url: item.url, message: `HTTP ${statusCode}` });
-          skipped.push({ ...buildSkipped(item, cls, `http-${statusCode}`), status_code: statusCode });
+          skipped.push({ ...buildSkipped(item, provisionalCls, `http-${statusCode}`), status_code: statusCode });
           continue;
         }
 
@@ -112,6 +173,9 @@ export async function runCrawl(cfg: CrawlerConfig, dryRun: boolean): Promise<voi
         queue.markVisited(finalNorm);
 
         const extracted = extractContent(html, finalUrl, cfg.allowedHosts, xRobotsTag);
+
+        // Final classification refinement using JSON-LD signals.
+        const cls = refineClassification(urlCls, sitemapCls, extracted.structured.schema_types);
 
         // Respect noindex (meta robots OR X-Robots-Tag).
         if (extracted.robots.noindex) {

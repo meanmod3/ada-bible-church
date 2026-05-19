@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseSitemap, extractSitemapUrlsFromRobots } from "../src/sitemap.js";
+import { parseSitemap, extractSitemapUrlsFromRobots, classifySitemapSource } from "../src/sitemap.js";
 
 test("parseSitemap extracts <loc> URLs from urlset", () => {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -76,4 +76,15 @@ sitemap: https://www.adabible.org/sitemap.rss
 test("extractSitemapUrlsFromRobots returns [] for empty/null", () => {
   assert.deepEqual(extractSitemapUrlsFromRobots(null), []);
   assert.deepEqual(extractSitemapUrlsFromRobots(""), []);
+});
+
+test("classifySitemapSource — content type per AIO SEO / WP conventions", () => {
+  assert.equal(classifySitemapSource("https://www.adabible.org/sermon-sitemap.xml"), "sermon_or_message");
+  assert.equal(classifySitemapSource("https://www.adabible.org/series-sitemap.xml"), "sermon_or_message");
+  assert.equal(classifySitemapSource("https://www.adabible.org/location-sitemap.xml"), "location");
+  assert.equal(classifySitemapSource("https://www.adabible.org/ministry-sitemap.xml"), "ministry");
+  assert.equal(classifySitemapSource("https://www.adabible.org/btw_post-sitemap2.xml"), "devotional");
+  assert.equal(classifySitemapSource("https://www.adabible.org/ada_job-sitemap.xml"), "job");
+  assert.equal(classifySitemapSource("https://www.adabible.org/team-sitemap.xml"), "general_page");
+  assert.equal(classifySitemapSource("https://www.adabible.org/post-sitemap.xml"), null);
 });

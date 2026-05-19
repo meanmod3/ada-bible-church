@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/jobs"
 title: "Jobs - Ada Bible Church"
 description: ""
-crawl_date: "2026-05-18"
+crawl_date: "2026-05-19"
 content_type: "job"
 depth: 1
 canonical_url: "https://www.adabible.org/jobs/"
@@ -11,15 +11,11 @@ schema_types: ["BreadcrumbList", "ListItem", "CollectionPage", "Organization", "
 
 # Connecting work with workers.
 
-[View All Jobs](https://www.adabible.org/jobs/?viewall)[View ADA Bible Jobs](https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=7cf68e81-e476-4cf2-8a3d-0b6628f92fdc&ccId=19000101_000001&type=MP&lang=en_US)[Post a New Job](https://www.adabible.org/post-a-new-job/)[Manage My Jobs](https://www.adabible.org/my-jobs/)
+[View All Jobs](https://www.adabible.org/jobs/?viewall) [View ADA Bible Jobs](https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=7cf68e81-e476-4cf2-8a3d-0b6628f92fdc&ccId=19000101_000001&type=MP&lang=en_US) [Post a New Job](https://www.adabible.org/post-a-new-job/) [Manage My Jobs](https://www.adabible.org/my-jobs/)
 
 We know that finding a job can be difficult so we’ve created a way we can serve our community, and you, by connecting employers with strong employment candidates. Our job board is a great way for you to find a job, and for companies in the Grand Rapids area to post open positions.
 
 Please read our [Job Board Disclaimer](https://www.adabible.org/my-jobs/job-board-disclaimer/) before posting a job.
-
-### Find Jobs
-
-Select Job CategoryAccounting / FinanceAda BibleAdministrative / Office Management / ClericalBuilding/ConstructionCaregiverCommunicationsDesignEducationExecutiveFood ServiceGeneral LaborHealthcareHousekeeping / CleaningHuman RelationsManagementMarketingMechanicalNanny / ChildcareOtherOther MinistriesSalesSecurityTechnicalVolunteerSelect Job Type100% CommissionContractFull-timeInternPart-timePartial CommissionPer DiemSeasonal/TemporaryVolunteer
 
 # Jobs
 
@@ -30,7 +26,7 @@ Select Job CategoryAccounting / FinanceAda BibleAdministrative / Office Manageme
 | 
 ### [Executive Assistant](https://www.adabible.org/jobs/executive-assistant-2/)
 
- |  | _Category:_ [Full-time](https://www.adabible.org/jobs/type/full-time/) | _Posted on:_ Today | [View Job](https://www.adabible.org/jobs/executive-assistant-2/) |
+ |  | _Category:_ [Full-time](https://www.adabible.org/jobs/type/full-time/) | _Posted on:_ May. 18 | [View Job](https://www.adabible.org/jobs/executive-assistant-2/) |
 | 
 
 ### [Executive Assistant](https://www.adabible.org/jobs/executive-assistant/)
