@@ -1,0 +1,167 @@
+---
+import Base from "@/layouts/Base.astro";
+import { loadLinks, loadReport } from "@/lib/data";
+
+const report = loadReport();
+const links = loadLinks();
+const successful = links.filter((l) => !l.skipped_reason && l.output_path);
+
+type Section = {
+  key: string;
+  classes: string[];
+  urlPatterns: RegExp[];
+  recommend: number;
+  question: string;
+  whyItMatters: string;
+};
+const SECTIONS: Section[] = [
+  {
+    key: "Visitor journey",
+    classes: ["contact"],
+    urlPatterns: [/\/visit(\/|$|-)/i, /\/contact/i, /\/next-steps/i, /\/welcome/i, /\/baptism/i, /\/membership/i, /\/serving/i, /\/connect/i],
+    recommend: 4,
+    question: "Does a first-time visitor have clear 'What to expect / Plan a visit / Contact / Next steps' pages?",
+    whyItMatters: "This is the first-touch surface for new attendees. AI chat assistants (Perplexity, ChatGPT, Google AI Overviews) cite these pages when someone asks 'how do I visit a church in Grand Rapids' — if they're thin, you're invisible.",
+  },
+  {
+    key: "Campus discovery",
+    classes: ["location"],
+    urlPatterns: [/\/campuses?/i, /\/locations?\//i],
+    recommend: 3,
+    question: "Is each campus discoverable with address, service times, and a campus pastor?",
+    whyItMatters: "Local search (Google Maps, 'church near me') depends on per-campus pages with structured Place + Event schema. Generic location pages lose to single-campus competitors who structure their data.",
+  },
+  {
+    key: "Ministries",
+    classes: ["ministry"],
+    urlPatterns: [/\/(men|women|kids?|children|students?|singles?|marriage|small-groups|care|missions|youngadults|young-adults|ministries)/i],
+    recommend: 8,
+    question: "Are kids, students, men, women, marriage, singles, small groups, missions, and care all represented?",
+    whyItMatters: "Each life-stage ministry is its own search niche. A unified 'ministries' page won't rank for 'small group near me' the way a dedicated /small-groups page will.",
+  },
+  {
+    key: "Watch / sermons / messages",
+    classes: ["sermon_or_message"],
+    urlPatterns: [/\/(watch|sermons?|messages?|series|live|podcast)/i],
+    recommend: 5,
+    question: "Are recent messages and sermon series indexed with speaker, date, and series?",
+    whyItMatters: "Sermons are the church's flagship public artifact. With Sermon JSON-LD they become first-class search results; without, they're indistinguishable from any other web page.",
+  },
+  {
+    key: "Devotional / discipleship",
+    classes: ["devotional"],
+    urlPatterns: [/\/(beyond-the-weekend|btw|devotional|guide|resources)/i],
+    recommend: 4,
+    question: "Is there a clear devotional or daily reading entry point (e.g., Beyond the Weekend)?",
+    whyItMatters: "Devotionals are evergreen content that drives recurring traffic. The BTW archive (4 paginated sitemaps deep) is a massive asset — make sure each post has a meta description and clear H1.",
+  },
+  {
+    key: "Giving",
+    classes: ["giving"],
+    urlPatterns: [/\/(giving|give|tithe|generosity|donate)/i],
+    recommend: 1,
+    question: "Is there a public giving page (not the transaction flow) explaining generosity priorities?",
+    whyItMatters: "AI assistants asked 'how do I give to Ada Bible' need a public landing that explains the why, the where, and the how — without forcing visitors through a transaction page first.",
+  },
+  {
+    key: "Jobs",
+    classes: ["job"],
+    urlPatterns: [/\/(jobs?|careers?|employment|hiring)/i],
+    recommend: 1,
+    question: "Are job listings on adabible.org (not a third-party ATS)?",
+    whyItMatters: "Many churches put jobs on Workable/Greenhouse — but those subdomains are invisible to AI search relative to your own site. Self-hosted job pages with JobPosting schema win.",
+  },
+];
+
+function matches(row: typeof successful[number], sec: Section): boolean {
+  if (sec.classes.includes(row.content_type)) return true;
+  for (const re of sec.urlPatterns) if (re.test(row.source_url)) return true;
+  return false;
+}
+
+const sermons = successful.filter((l) => l.content_type === "sermon_or_message");
+const sermonsWithSchema = sermons.filter((l) => (l.schema_types ?? []).some((t) => /sermon|videoobject|podcastepisode/i.test(t)));
+const totalWithJsonLd = successful.filter((l) => (l.schema_types ?? []).length > 0).length;
+---
+<Base title="Ada Bible Content Audit — Findings" activeNav="findings" description="Section-by-section coverage assessment and SEO/AI-search opportunities.">
+  <h1>Findings &amp; Opportunities</h1>
+  <p>
+    A coverage table by section, followed by the four highest-leverage opportunities. Each gap below
+    is actionable — the <a href={import.meta.env.BASE_URL.replace(/\/$/, "") + "/runbook"}>Dev Runbook</a>
+    has the implementation steps.
+  </p>
+
+  <h2>Coverage by section</h2>
+  <table>
+    <thead><tr><th>Section</th><th style="text-align: right;">Mirrored pages</th><th>Target</th><th>Status</th></tr></thead>
+    <tbody>
+      {SECTIONS.map((sec) => {
+        const n = successful.filter((l) => matches(l, sec)).length;
+        const status = n === 0 ? "MISSING" : n < sec.recommend ? "THIN" : "OK";
+        const tone = n === 0 ? "warn" : n < sec.recommend ? "warn" : "good";
+        return (
+          <tr>
+            <td>{sec.key}</td>
+            <td style="text-align: right;">{n}</td>
+            <td>≥ {sec.recommend}</td>
+            <td><span class={"badge " + tone}>{status}</span></td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+
+  <h2>Headline opportunity #1 — Sermon Schema.org markup</h2>
+  <p>
+    <strong>{sermonsWithSchema.length} of {sermons.length} sermon pages</strong> carry
+    <code>@type=Sermon</code>, <code>VideoObject</code>, or <code>PodcastEpisode</code> JSON-LD. The
+    current pages have only generic <code>WebPage</code> / <code>Organization</code> / <code>BreadcrumbList</code>
+    scaffolding from the WordPress + AIO SEO defaults.
+  </p>
+  <p>
+    Why this is the #1 lever: AI search engines (Perplexity, Google AI Overviews, ChatGPT search)
+    use structured data to <em>understand what a page is about</em>. A page with Sermon schema
+    becomes a citable sermon. A page without it becomes a generic web page.
+  </p>
+
+  <h2>Headline opportunity #2 — llms.txt + per-page Markdown</h2>
+  <p>
+    The site currently has no <code>/llms.txt</code> and no Markdown counterpart to each page. This
+    is the emerging standard (proposed by Answer.AI, adopted by Anthropic, Stripe, Mintlify, and many
+    others) for letting LLM-based assistants discover and read your content efficiently. Two existing
+    WordPress plugins handle this without custom development — see the runbook.
+  </p>
+
+  <h2>Headline opportunity #3 — Per-campus structured data</h2>
+  <p>
+    Location pages have <code>PostalAddress</code> and <code>ContactPoint</code> JSON-LD already, but
+    the <code>Event</code> structured data on some campus pages references a recurring service that
+    looks stale (e.g. one event_start in the mirror shows <code>2019-03-02T17:30</code>). For local
+    search and Google Business Profile to surface accurate times, the recurring-event JSON-LD must
+    match current service times.
+  </p>
+
+  <h2>Headline opportunity #4 — Coverage of visitor-journey + giving pages</h2>
+  <p>
+    Visitor-journey pages (<code>/visit</code>, <code>/contact-us</code>, <code>/next-steps</code>,
+    <code>/baptism</code>, <code>/membership</code>) and giving pages (<code>/giving</code>,
+    <code>/generosity</code>, <code>/give</code>) are present and well-titled but tend to live in the
+    page-sitemap mixed with seasonal campaigns. A clearer top-level information architecture (a
+    persistent "I'm new" hub) would make the first-touch journey unambiguous to both humans and AI.
+  </p>
+
+  <h2>Other readiness signals</h2>
+  <ul>
+    <li><strong>JSON-LD coverage:</strong> {totalWithJsonLd}/{successful.length} pages emit some structured data — strong baseline.</li>
+    <li><strong>robots.txt:</strong> {report.robots_status}; only <code>/wp-admin/</code> and <code>/wp-content/uploads/wpforms/</code> disallowed.</li>
+    <li><strong>Sitemap depth:</strong> 25+ sub-sitemaps (one per content type) — exemplary structure that we benefited from heavily.</li>
+    <li><strong>noindex compliance:</strong> {report.pages_noindex_skipped} page(s) marked noindex were skipped from the mirror.</li>
+    <li><strong>Duplicate content:</strong> {report.duplicate_pages_detected} body hash match in the crawled set — investigate if you're optimizing canonical tags.</li>
+  </ul>
+
+  <style>
+    .badge { display: inline-block; padding: 0.15em 0.6em; border-radius: 12px; font-size: 0.78em; font-weight: 600; }
+    .badge.good { background: var(--good-dim); color: var(--good); }
+    .badge.warn { background: var(--warn-dim); color: var(--warn); }
+  </style>
+</Base>

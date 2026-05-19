@@ -1,0 +1,187 @@
+---
+import Base from "@/layouts/Base.astro";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<Base title="Ada Bible Content Audit — Dev Runbook" activeNav="runbook" description="Step-by-step WordPress runbook to mount the Markdown mirror via llms.txt + per-page .md + sermon schema.">
+  <h1>WordPress Dev Runbook</h1>
+  <p>
+    A four-step plan for the Ada Bible WordPress team to make the site AI-search ready. Every step
+    uses an existing maintained plugin or a small JSON-LD snippet — no custom development required.
+    Estimated total effort: <strong>2–4 hours</strong> from a developer comfortable with WordPress
+    admin, plus content-team time for descriptions.
+  </p>
+
+  <blockquote>
+    <strong>The goal:</strong> when someone asks Perplexity, ChatGPT, or Google's AI Overview about
+    Ada Bible Church, the assistant can read structured Markdown + Schema.org data directly,
+    cite specific pages, and quote sermons accurately.
+  </blockquote>
+
+  <h2>Step 1 — Publish <code>/llms.txt</code></h2>
+  <p>
+    The <a href="https://llmstxt.org/">llms.txt specification</a> defines a Markdown file at the
+    site root that LLM crawlers fetch to get a curated index of the site. Format:
+  </p>
+  <pre><code>{`# Ada Bible Church
+
+> Multi-campus, non-denominational church in Grand Rapids, Michigan.
+> Weekend services across 6 campuses plus online.
+
+## Visit
+- [Plan a Visit](https://www.adabible.org/visit.md): What to expect on your first Sunday.
+- [Locations](https://www.adabible.org/campuses.md): Service times and addresses for all campuses.
+- [Contact Us](https://www.adabible.org/contact-us.md)
+
+## Watch & Resources
+- [Latest Sermons](https://www.adabible.org/watch.md)
+- [Beyond the Weekend devotional](https://www.adabible.org/beyond-the-weekend.md)
+
+## Ministries
+- [Small Groups](https://www.adabible.org/small-groups.md)
+- [Care](https://www.adabible.org/care.md)
+- [Children's Ministry](https://www.adabible.org/children.md)
+
+## Giving
+- [Giving Overview](https://www.adabible.org/giving.md)
+
+## Optional
+- [Sermon Discussion Guide](https://www.adabible.org/sermon-discussion-guide.md)
+- [Jobs](https://www.adabible.org/jobs.md)
+`}</code></pre>
+
+  <p><strong>Two ways to ship it:</strong></p>
+  <ol>
+    <li>
+      <strong>Plugin route (recommended).</strong> Install
+      <a href="https://wordpress.org/plugins/website-llms-txt/">Website LLMs.txt</a> from the
+      WordPress plugin directory. It auto-generates and updates <code>/llms.txt</code>, integrates
+      with AIO SEO (which the site already uses), respects <code>noindex</code> and
+      <code>nofollow</code>, and lets you curate which post types appear. Configure under
+      <em>Settings → Website LLMs.txt</em>: include Pages, Sermons, Series, Locations, Ministries;
+      exclude category archives, tags, and the BTW post-sitemap (too long for an index — let
+      <code>/llms-full.txt</code> handle those).
+    </li>
+    <li>
+      <strong>Static route.</strong> If the team prefers no plugin, generate <code>llms.txt</code>
+      once and serve it from the WordPress root via a rewrite rule. Drop the file at
+      <code>/wp-content/uploads/llms.txt</code> and add to <code>.htaccess</code>:
+      <pre><code>{`RewriteRule ^llms\\.txt$ /wp-content/uploads/llms.txt [L]`}</code></pre>
+      Trade-off: needs manual refresh whenever IA changes.
+    </li>
+  </ol>
+
+  <h2>Step 2 — Serve <code>.md</code> beside every <code>.html</code></h2>
+  <p>
+    The spec says individual pages should be available at the same URL with <code>.md</code>
+    appended. For Ada Bible's flat URL structure, that means:
+    <code>https://www.adabible.org/visit</code> →
+    <code>https://www.adabible.org/visit.md</code>.
+  </p>
+  <p>
+    The <a href="https://wordpress.com/plugins/markdown-mirror">Markdown Mirror plugin</a> handles
+    this with zero configuration — it serves a clean Markdown version of every post, page, and
+    custom post type when <code>.md</code> is appended to a public URL. Install and activate, then
+    verify with:
+  </p>
+  <pre><code>{`curl https://www.adabible.org/visit.md | head -20
+curl https://www.adabible.org/sermons/hannahs-prayer.md | head -20`}</code></pre>
+  <p>
+    Either response should be clean Markdown (frontmatter optional but helpful). If frontmatter is
+    enabled, include at minimum: <code>title</code>, <code>description</code>,
+    <code>canonical_url</code>, <code>content_type</code>, and <code>date_published</code>. This is
+    the structure the audit crawler used and AI assistants benefit from.
+  </p>
+
+  <h2>Step 3 — Add Sermon JSON-LD (the highest-leverage win)</h2>
+  <p>
+    Today, sermon pages emit generic <code>WebPage</code> / <code>Organization</code> /
+    <code>BreadcrumbList</code> JSON-LD from AIO SEO. Adding <code>Sermon</code> (or
+    <code>VideoObject</code> for video sermons + <code>PodcastEpisode</code> for podcast feeds)
+    turns each sermon into a citable structured object.
+  </p>
+  <h3>Option A — Drop in Church Content plugin</h3>
+  <p>
+    <a href="https://wordpress.org/plugins/church-theme-content/">Church Content</a> (from
+    ChurchThemes) registers a <code>Sermon</code> post type with built-in Schema.org JSON-LD
+    output. If the site already uses a custom sermon post type, you may be able to point existing
+    URLs at the new post type with a one-time migration script. Best fit if the team wants the
+    full sermon-management UI (series, speakers, topics, books).
+  </p>
+  <h3>Option B — Inject JSON-LD via AIO SEO Custom Schema</h3>
+  <p>
+    AIO SEO Pro supports Custom Schema. Add this template to the sermon post type
+    (replace template variables with AIO SEO smart tags):
+  </p>
+  <pre><code>{`{
+  "@context": "https://schema.org",
+  "@type": "Sermon",
+  "name": "#post_title",
+  "description": "#post_excerpt",
+  "url": "#permalink",
+  "datePublished": "#post_date",
+  "author": {
+    "@type": "Person",
+    "name": "#custom_field(speaker)"
+  },
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "#custom_field(series)"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Ada Bible Church",
+    "url": "https://www.adabible.org/"
+  }
+}`}</code></pre>
+  <p>If the sermon includes embedded video, add a parallel <code>VideoObject</code>:</p>
+  <pre><code>{`{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "#post_title",
+  "description": "#post_excerpt",
+  "thumbnailUrl": "#featured_image_url",
+  "uploadDate": "#post_date",
+  "duration": "#custom_field(duration_iso8601)",
+  "embedUrl": "#custom_field(video_embed_url)"
+}`}</code></pre>
+  <p>
+    <strong>Validate</strong> each sermon URL with
+    <a href="https://search.google.com/test/rich-results">Google's Rich Results Test</a> before
+    rolling out site-wide. A few sermons should pass cleanly before applying the template to all.
+  </p>
+
+  <h2>Step 4 — Refresh location structured data, then resubmit</h2>
+  <p>
+    Several campus pages carry stale recurring-event JSON-LD (one mirror frontmatter shows
+    <code>event_start: 2019-03-02T17:30</code>). Update each campus page's Event schema to match
+    current service times — or remove the Event JSON-LD entirely if service times are already
+    expressed via OpeningHoursSpecification on the Place/LocalBusiness object.
+  </p>
+  <p>After all four steps:</p>
+  <ol>
+    <li>
+      Submit the updated sitemap to
+      <a href="https://search.google.com/search-console">Google Search Console</a> and
+      <a href="https://www.bing.com/webmasters/">Bing Webmaster Tools</a>.
+    </li>
+    <li>Verify <code>/llms.txt</code> is reachable and the file lists are correct.</li>
+    <li>Spot-check that <code>{`<page-url>.md`}</code> returns clean Markdown for at least one page per content type.</li>
+    <li>Re-run the audit crawler. The <a href={base + "/findings"}>Findings page</a> sermon-schema KPI should flip from 0/N to N/N.</li>
+  </ol>
+
+  <h2>Re-running the audit</h2>
+  <p>
+    The crawler that produced this report lives in this same repo under <code>/</code>
+    (root-level src/, tests/, config/). To re-run from a clean clone:
+  </p>
+  <pre><code>{`git clone https://github.com/meanmod3/ada-bible-church.git
+cd ada-bible-church
+npm install
+npm run install:browsers
+npm run crawl                  # full crawl (uses config/ada-bible.config.json)
+npm run audit                  # regenerates mirror/content-audit.md`}</code></pre>
+  <p>
+    A quarterly cron in <code>.github/workflows/recrawl.yml</code> re-runs the crawl and opens a PR
+    if anything material changed. Merge to refresh this site automatically.
+  </p>
+</Base>

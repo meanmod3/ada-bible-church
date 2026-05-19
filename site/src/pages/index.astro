@@ -1,0 +1,81 @@
+---
+import Base from "@/layouts/Base.astro";
+import KpiGrid from "@/components/KpiGrid.astro";
+import { classDistribution, formatDate, loadLinks, loadReport } from "@/lib/data";
+
+const report = loadReport();
+const links = loadLinks();
+const dist = classDistribution(links);
+const successful = links.filter((l) => !l.skipped_reason && l.output_path);
+const totalInternalLinks = successful.reduce((acc, l) => acc + l.internal_links.length, 0);
+const sermons = successful.filter((l) => l.content_type === "sermon_or_message");
+const sermonsWithSchema = sermons.filter((l) => (l.schema_types ?? []).some((t) => /sermon|videoobject|podcastepisode/i.test(t)));
+const ministries = successful.filter((l) => l.content_type === "ministry").length;
+const locations = successful.filter((l) => l.content_type === "location").length;
+const devotionals = successful.filter((l) => l.content_type === "devotional").length;
+
+const headlineKpis = [
+  { label: "Pages mirrored", value: report.pages_successful, sub: `${report.pages_attempted} attempted, ${report.pages_failed} failed`, tone: "good" as const },
+  { label: "Sitemaps surfaced", value: report.sitemaps_fetched, sub: `${report.sitemap_urls_discovered} URLs in queue`, tone: "good" as const },
+  { label: "Sermons indexed", value: sermons.length, sub: `${sermonsWithSchema.length} with Sermon schema`, tone: sermonsWithSchema.length === 0 ? "warn" as const : "good" as const },
+  { label: "Devotionals", value: devotionals, tone: "good" as const },
+  { label: "Ministries", value: ministries, tone: "good" as const },
+  { label: "Campuses", value: locations, tone: "good" as const },
+];
+const techKpis = [
+  { label: "robots.txt", value: report.robots_status, sub: "respected for User-agent *" },
+  { label: "noindex skipped", value: report.pages_noindex_skipped, sub: "meta robots + X-Robots-Tag" },
+  { label: "Canonical dup skipped", value: report.canonical_dedup_skipped },
+  { label: "Body dup detected", value: report.duplicate_pages_detected },
+  { label: "Retries used", value: report.retries_total, sub: "exponential backoff on 429/5xx" },
+  { label: "Internal links", value: totalInternalLinks.toLocaleString(), sub: `avg ${(totalInternalLinks / successful.length).toFixed(1)} per page` },
+];
+
+const distRows = Object.entries(dist).sort((a, b) => b[1] - a[1]);
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<Base title="Ada Bible Content Audit — Overview" activeNav="home" description="Independent SEO + AI-search readiness audit of public adabible.org content.">
+  <h1>Content Audit Overview</h1>
+  <p>
+    A polite Playwright crawl of <a href="https://www.adabible.org/">adabible.org</a> captured a
+    representative sample of the public site for SEO and AI-search readiness review. This page summarizes
+    what was found. The <a href={base + "/findings"}>Findings</a> section highlights gaps and
+    opportunities. The <a href={base + "/runbook"}>Dev Runbook</a> is a step-by-step plan for the
+    WordPress team to make the site AI-search ready using <code>llms.txt</code> and per-page Markdown.
+  </p>
+
+  <p style="color: var(--ink-dim); font-size: 0.9rem;">
+    Crawl run {formatDate(report.crawl_started_at)} → {formatDate(report.crawl_finished_at)}. Start URL: <code>{report.start_url}</code>.
+  </p>
+
+  <h2>Coverage KPIs</h2>
+  <KpiGrid kpis={headlineKpis} />
+
+  <h2>Crawl politeness &amp; technical hygiene</h2>
+  <p style="color: var(--ink-dim);">Signals confirming we crawled responsibly and respected the site's directives.</p>
+  <KpiGrid kpis={techKpis} />
+
+  <h2>Headline finding</h2>
+  <blockquote>
+    <strong>{sermonsWithSchema.length} of {sermons.length} sermon pages carry <code>@type=Sermon</code> JSON-LD.</strong>
+    Sermons are the church's flagship public content, yet they're invisible to AI-search engines as sermons.
+    Adding Schema.org Sermon (or VideoObject for video sermons) is the single highest-leverage SEO change
+    available. The <a href={base + "/runbook"}>Dev Runbook</a> walks through how.
+  </blockquote>
+
+  <h2>What got mirrored</h2>
+  <p>Pages saved, by content class:</p>
+  <table>
+    <thead><tr><th>Content type</th><th style="text-align: right;">Pages</th></tr></thead>
+    <tbody>
+      {distRows.map(([cls, n]) => (
+        <tr><td><code>{cls}</code></td><td style="text-align: right;">{n}</td></tr>
+      ))}
+    </tbody>
+  </table>
+  <p style="color: var(--ink-dim); font-size: 0.9rem;">
+    The crawler classifies URLs by path pattern, sitemap source (e.g. <code>sermon-sitemap.xml</code>),
+    and JSON-LD <code>@type</code>, in that order. On Ada Bible's flat URL structure, sitemap source
+    does most of the work.
+  </p>
+</Base>

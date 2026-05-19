@@ -1,0 +1,59 @@
+name: Quarterly recrawl
+
+on:
+  # Runs at 06:00 UTC on the 1st of Jan, Apr, Jul, Oct.
+  schedule:
+    - cron: "0 6 1 1,4,7,10 *"
+  workflow_dispatch:
+    inputs:
+      max_pages:
+        description: "Max pages to crawl"
+        required: false
+        default: "175"
+      max_depth:
+        description: "Max BFS depth"
+        required: false
+        default: "2"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  recrawl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - name: Install crawler deps
+        run: npm ci || npm install
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run crawl
+        env:
+          MAX_PAGES: ${{ github.event.inputs.max_pages || '175' }}
+          MAX_DEPTH: ${{ github.event.inputs.max_depth || '2' }}
+        run: |
+          npm run clean:mirror
+          npm run crawl -- --max-pages "$MAX_PAGES" --max-depth "$MAX_DEPTH"
+          npm run audit
+      - name: Open PR if mirror changed
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: "chore(recrawl): scheduled mirror refresh"
+          title: "Quarterly recrawl — mirror refresh"
+          body: |
+            Automated recrawl from `.github/workflows/recrawl.yml`.
+
+            Review the diff in `mirror/` before merging. Pay attention to:
+            - `mirror/content-audit.md` — has the sermon-schema KPI improved?
+            - `mirror/crawl-report.json` — new errors or retries?
+            - `mirror/links.json` — content_type distribution changes?
+
+            Merging this PR will trigger the GitHub Pages deploy workflow to
+            republish the audit site with the refreshed numbers.
+          branch: chore/recrawl
+          delete-branch: true

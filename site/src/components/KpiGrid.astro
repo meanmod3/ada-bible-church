@@ -1,0 +1,23 @@
+---
+interface Kpi { label: string; value: string | number; sub?: string; tone?: "good" | "warn" | "neutral"; }
+interface Props { kpis: Kpi[]; }
+const { kpis } = Astro.props;
+---
+<div class="grid">
+  {kpis.map((k) => (
+    <div class={"card tone-" + (k.tone ?? "neutral")}>
+      <div class="value">{k.value}</div>
+      <div class="label">{k.label}</div>
+      {k.sub && <div class="sub">{k.sub}</div>}
+    </div>
+  ))}
+</div>
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.8rem; margin: 1.2rem 0 2rem; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; }
+  .value { font-size: 2rem; font-weight: 600; line-height: 1; color: var(--ink); }
+  .label { font-size: 0.85rem; color: var(--ink-dim); margin-top: 0.4em; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 500; }
+  .sub { font-size: 0.78rem; color: var(--ink-dim); margin-top: 0.3em; }
+  .tone-good { border-left: 3px solid var(--good); }
+  .tone-warn { border-left: 3px solid var(--warn); }
+</style>

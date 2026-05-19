@@ -1,0 +1,85 @@
+---
+import Base from "@/layouts/Base.astro";
+import { loadLinks, loadReport, classDistribution, formatDate } from "@/lib/data";
+const report = loadReport();
+const links = loadLinks();
+const successful = links.filter((l) => !l.skipped_reason && l.output_path);
+const skipped = links.filter((l) => l.skipped_reason);
+const dist = classDistribution(links);
+---
+<Base title="Ada Bible Content Audit — Data" activeNav="data" description="Raw counts, skipped URLs, and source-of-truth file pointers for the audit.">
+  <h1>Data &amp; Methodology</h1>
+  <p>
+    All numbers on this site are computed from two artifacts produced by the crawler at run time:
+    <code>mirror/crawl-report.json</code> (run-level stats) and <code>mirror/links.json</code>
+    (per-URL records). The full Markdown bodies live alongside in <code>mirror/</code> but are not
+    served from this site — that would duplicate content against adabible.org's canonical pages.
+  </p>
+
+  <h2>Run details</h2>
+  <table>
+    <tbody>
+      <tr><th>Start URL</th><td><code>{report.start_url}</code></td></tr>
+      <tr><th>Started</th><td>{formatDate(report.crawl_started_at)} ({report.crawl_started_at})</td></tr>
+      <tr><th>Finished</th><td>{formatDate(report.crawl_finished_at)} ({report.crawl_finished_at})</td></tr>
+      <tr><th>Mode</th><td>{report.dry_run ? "dry-run" : "full crawl"}</td></tr>
+      <tr><th>robots.txt</th><td>{report.robots_status}</td></tr>
+      <tr><th>Sitemaps fetched</th><td>{report.sitemaps_fetched}</td></tr>
+      <tr><th>Sitemap URLs discovered</th><td>{report.sitemap_urls_discovered.toLocaleString()}</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Outcome counters</h2>
+  <table>
+    <tbody>
+      <tr><th>Pages attempted</th><td>{report.pages_attempted}</td></tr>
+      <tr><th>Pages saved</th><td>{report.pages_successful}</td></tr>
+      <tr><th>Pages failed</th><td>{report.pages_failed}</td></tr>
+      <tr><th>Pages skipped (all reasons)</th><td>{report.pages_skipped}</td></tr>
+      <tr><th>Pages skipped (noindex)</th><td>{report.pages_noindex_skipped}</td></tr>
+      <tr><th>Pages skipped (canonical duplicate)</th><td>{report.canonical_dedup_skipped}</td></tr>
+      <tr><th>Duplicate bodies detected</th><td>{report.duplicate_pages_detected}</td></tr>
+      <tr><th>Retries used</th><td>{report.retries_total}</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Pages by content_type</h2>
+  <table>
+    <thead><tr><th>Class</th><th style="text-align: right;">Count</th></tr></thead>
+    <tbody>
+      {Object.entries(dist).sort((a, b) => b[1] - a[1]).map(([k, v]) => (
+        <tr><td><code>{k}</code></td><td style="text-align: right;">{v}</td></tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>Skipped URLs (sample)</h2>
+  <p>Every URL the crawler intentionally skipped is recorded with a reason. {skipped.length} skip(s) this run.</p>
+  <table>
+    <thead><tr><th>Reason</th><th>URL</th><th>Discovered from</th></tr></thead>
+    <tbody>
+      {skipped.slice(0, 30).map((l) => (
+        <tr>
+          <td><code>{l.skipped_reason}</code></td>
+          <td style="font-size: 0.85em; word-break: break-all;">{l.source_url}</td>
+          <td style="font-size: 0.85em; color: var(--ink-dim);">{l.discovered_from || "—"}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>Methodology in one paragraph</h2>
+  <p>
+    The crawler uses Playwright (headless Chromium) to render each page so JavaScript-rendered
+    content is captured. URLs are sourced from (a) the site's
+    <code>robots.txt</code>-declared sitemap, recursively expanded, plus (b) a curated set of
+    priority landing pages, plus (c) BFS expansion from page-discovered links up to
+    <code>maxDepth</code>. Each fetched page is stripped of boilerplate (nav, footer, cookie
+    banners, filter dropdowns), passed through Turndown for HTML→Markdown conversion, and
+    classified by URL pattern → sitemap source → JSON-LD <code>@type</code>, in that order. The
+    crawl honors <code>robots.txt</code> Disallow rules, page-level <code>noindex</code>,
+    <code>X-Robots-Tag</code> header, and per-link <code>rel=nofollow</code>. Politeness controls:
+    serial requests, 1.2 s delay between pages, image/media/font requests blocked at the network
+    layer, exponential backoff on 429/5xx.
+  </p>
+</Base>
