@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/beyond-the-weekend"
 title: "Beyond The Weekend - Ada Bible Church"
 description: ""
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "devotional"
 depth: 1
 canonical_url: "https://www.adabible.org/beyond-the-weekend/"
@@ -18,13 +18,15 @@ date_published: "2024-03-19T16:39:48-04:00"
 
 ## CURRENT DEVOTIONAL
 
-### Hannah’s Sorrow
+### Skipping Meals
 
-God’s vision for marriage in Genesis 2:24 is a lifelong covenant between one man and one woman, yet by the time of 1 Samuel, that vision had long been compromised. In the ancient world, many men married multiple wives. Such is the case with a man named Elkanah and his two wives, Hannah and Peninnah. Peninnah is able to have children, while Hannah remains unable to conceive. Peninnah uses that advantage as a weapon, mocking and taunting Hannah year after year. Hannah is full of grief—weeping so deeply she cannot eat. And layered on top of her personal anguish is the weight of cultural shame, since infertility in that world carries public humiliation. Her sorrow is raw and visible...
+When John the Baptist’s disciples approach Jesus with a question about fasting, there is palpable confusion. Both John’s apprentices and the Pharisees have good reasons for fasting. They want to show God how serious they are about their faith. Like Daniel in the Old Testament, who studied God’s Word and responded through prayer and fasting, these men fast because they want God to return to set up his kingdom (Daniel 9:3). So, when they see Jesus and his disciples celebrating and feasting, they are bewildered. “They must not be desperate for God’s kingdom to come,” they think. Yet, in that accusation, they miss who Jesus really is. The kingdom has come, and it is in him. He doesn’t fit their expectations. While committed to their faith, they miss the object of their devotion...
 
-[Read More](https://www.adabible.org/btw/hannahs-sorrow/)
+[Read More](https://www.adabible.org/btw/skipping-meals/)
 
 ### Past Series
+
+ [Beyond The Weekend: Parables](https://www.adabible.org/btw-series/beyond-the-weekend-parables/)
 
  [Beyond The Weekend: Powerful Prayers](https://www.adabible.org/btw-series/powerful-prayers/)
 
@@ -39,7 +41,5 @@ God’s vision for marriage in Genesis 2:24 is a lifelong covenant between one m
  [Groundwork](https://www.adabible.org/btw-series/groundwork/)
 
  [Blind Spots](https://www.adabible.org/btw-series/blind-spots/)
-
- [Beyond the Weekend: Christmas 2025](https://www.adabible.org/btw-series/christmas-2025/)
 
 1 [2](https://www.adabible.org/beyond-the-weekend/page/2/) [3](https://www.adabible.org/beyond-the-weekend/page/3/) … [19](https://www.adabible.org/beyond-the-weekend/page/19/) [Next »](https://www.adabible.org/beyond-the-weekend/page/2/)

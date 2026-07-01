@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/info"
 title: "Info - Ada Bible Church"
 description: ""
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "general_page"
 depth: 1
 canonical_url: "https://www.adabible.org/info/"
@@ -14,9 +14,9 @@ date_published: "2019-02-07T10:30:40-05:00"
 
 [
 
-## Hannah’s Prayer
+## Patches and Wineskins
 
-May 16/17 Aaron Buer
+June 27/28 Jeff Manion
 
 Take Notes
 

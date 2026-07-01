@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/sermon-discussion-guide"
 title: "Sermon Discussion Guide - Ada Bible Church"
 description: "Resources to help leaders and small groups circle back to the weekend message each week. Sign up for an email sent each Sunday morning."
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "sermon_or_message"
 depth: 1
 canonical_url: "https://www.adabible.org/sermon-discussion-guide/"
@@ -23,6 +23,42 @@ Resources to help leaders and small groups circle back to the weekend message ea
 #### Filter:
 
 [
+
+### June 27/28 Patches and Wineskins
+
+View
+
+](https://www.adabible.org/resources/june-27-28-patches-and-wineskins/) [
+
+### June 20/21 Paul’s Prayer
+
+View
+
+](https://www.adabible.org/resources/june-20-21-pauls-prayer/) [
+
+### June 13/14 Daniel’s Prayer
+
+View
+
+](https://www.adabible.org/resources/june-13-14-daniels-prayer/) [
+
+### June 6/7 Insightful Love
+
+View
+
+](https://www.adabible.org/resources/june-6-7-insightful-love/) [
+
+### May 30/31 Solomon’s Prayer
+
+View
+
+](https://www.adabible.org/resources/may-30-31-solomons-prayer/) [
+
+### May 23/24 Overwhelmed
+
+View
+
+](https://www.adabible.org/resources/may-23-24-overwhelmed/) [
 
 ### May 16/17 Hannah’s Prayer
 
@@ -58,42 +94,6 @@ View
 
 View
 
-](https://www.adabible.org/resources/april-11-12representing-jesus-and-his-kingdom/) [
-
-### April 4/5 Easter
-
-View
-
-](https://www.adabible.org/resources/april-4-5-easter/) [
-
-### March 28/29 Water of Life
-
-View
-
-](https://www.adabible.org/resources/water-of-life/) [
-
-### March 21/22 Source of Life
-
-View
-
-](https://www.adabible.org/resources/march-21-22-source-of-life/) [
-
-### March 14/15 The Bread of Life
-
-View
-
-](https://www.adabible.org/resources/march-14-15-the-bread-of-life/) [
-
-### March 7/8 Sword of the Spirit
-
-View
-
-](https://www.adabible.org/resources/sword-of-the-spirit/) [
-
-### February 28/ March 1 Shoes, Shield & Helmet
-
-View
-
-](https://www.adabible.org/resources/shoes-shield-helmet/)
+](https://www.adabible.org/resources/april-11-12representing-jesus-and-his-kingdom/)
 
 Page 1 of 401[2](https://www.adabible.org/sermon-discussion-guide/page/2/) [3](https://www.adabible.org/sermon-discussion-guide/page/3/) [4](https://www.adabible.org/sermon-discussion-guide/page/4/) [5](https://www.adabible.org/sermon-discussion-guide/page/5/) [Next ›](https://www.adabible.org/sermon-discussion-guide/page/2/) [Last »](https://www.adabible.org/sermon-discussion-guide/page/40/)

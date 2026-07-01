@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/locations/west-satellite"
 title: "West Satellite - Ada Bible Church"
 description: "AT TRI-UNITY CHRISTIAN SCHOOL Ada Bible Church believes in sharing the love of Jesus, creating community, and building a welcoming space for everyone. Wherever you are on your faith journey––whether you’re seeking spiritual growth, meaningful relationships, or a place to belong, we have a spot saved just for you. Our Ada Bible Church West"
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "location"
 depth: 1
 canonical_url: "https://www.adabible.org/locations/west-satellite/"

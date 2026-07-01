@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/ada-bible-academy"
 title: "Ada Bible Academy - Ada Bible Church"
 description: "ADA BIBLE ACADEMY Sometimes in our faith journey we find we have a hunger to dig deeper into our faith. Perhaps we feel inexperienced or under resourced to share Jesus with those around us, or we want to better understand the origins of the Christian faith. Maybe there are things about doctrine or theology that"
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "devotional"
 depth: 1
 canonical_url: "https://www.adabible.org/ada-bible-academy/"

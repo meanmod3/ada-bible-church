@@ -1,25 +1,25 @@
 # Ada Bible — Public Content Audit
 
-Generated from crawl that ran 2026-05-19T00:44:22.556Z → 2026-05-19T01:14:18.089Z.
-Saved pages: **175** / attempted 175. Skipped: 15. Duplicates: 1.
+Generated from crawl that ran 2026-07-01T07:37:44.273Z → 2026-07-01T08:08:30.464Z.
+Saved pages: **175** / attempted 175. Skipped: 20. Duplicates: 1.
 
 ## Coverage by section
 
 | Section | Saved pages | Target | Status |
 |---|---|---|---|
-| Visitor journey (visit / contact / next steps) | 9 | ≥ 4 | OK |
+| Visitor journey (visit / contact / next steps) | 8 | ≥ 4 | OK |
 | Campus discovery (locations) | 7 | ≥ 3 | OK |
-| Ministries (life-stage + care) | 21 | ≥ 8 | OK |
+| Ministries (life-stage + care) | 22 | ≥ 8 | OK |
 | Watch / sermons / messages | 36 | ≥ 5 | OK |
 | Devotional / discipleship resources | 50 | ≥ 4 | OK |
-| Giving (public landing only) | 3 | ≥ 1 | OK |
+| Giving (public landing only) | 5 | ≥ 1 | OK |
 | Jobs / careers | 18 | ≥ 1 | OK |
 
 ## Gaps & questions for content team
 
 ### Visitor journey (visit / contact / next steps) — OK
 - Does a first-time visitor have a clear 'What to expect / Plan a visit / Contact / Next steps' set of pages?
-- Saved pages in this category: 9
+- Saved pages in this category: 8
 - Examples discovered:
   - Visit - Ada Bible Church — <https://www.adabible.org/visit>
   - Contact Us - Ada Bible Church — <https://www.adabible.org/contact-us>
@@ -39,7 +39,7 @@ Saved pages: **175** / attempted 175. Skipped: 15. Duplicates: 1.
 
 ### Ministries (life-stage + care) — OK
 - Are kids, students, men, women, marriage, singles, small groups, missions, and care all represented?
-- Saved pages in this category: 21
+- Saved pages in this category: 22
 - Examples discovered:
   - Serving - Ada Bible Church — <https://www.adabible.org/serving>
   - Ministries - Ada Bible Church — <https://www.adabible.org/ministries>
@@ -55,7 +55,7 @@ Saved pages: **175** / attempted 175. Skipped: 15. Duplicates: 1.
   - Watch Online - Ada Bible Church — <https://www.adabible.org/watch-online>
   - Ada Bible Church — <https://www.adabible.org/live>
   - Sermon Discussion Guide - Ada Bible Church — <https://www.adabible.org/sermon-discussion-guide>
-  - Powerful Prayers - Ada Bible Church — <https://www.adabible.org/series/powerful-prayers>
+  - Parables - Ada Bible Church — <https://www.adabible.org/series/parables>
 
 ### Devotional / discipleship resources — OK
 - Is there a clear devotional or daily reading entry point (e.g., Beyond the Weekend)?
@@ -63,26 +63,28 @@ Saved pages: **175** / attempted 175. Skipped: 15. Duplicates: 1.
 - Examples discovered:
   - Beyond The Weekend - Ada Bible Church — <https://www.adabible.org/beyond-the-weekend>
   - Ada Bible Church Podcasts - Ada Bible Church — <https://www.adabible.org/ada-bible-church-podcasts>
-  - Ada Bible Academy - Ada Bible Church — <https://www.adabible.org/ada-bible-academy>
+  - Giving Tables - Ada Bible Church — <https://www.adabible.org/givingtables>
   - June 17/18 The Soldier - Ada Bible Church — <https://www.adabible.org/resources/june-17-18-the-solider>
-  - Hannah’s Sorrow - Ada Bible Church — <https://www.adabible.org/btw/hannahs-sorrow>
+  - Skipping Meals - Ada Bible Church — <https://www.adabible.org/btw/skipping-meals>
 
 ### Giving (public landing only) — OK
 - Is there a public giving page (not the transaction flow) that explains generosity priorities?
-- Saved pages in this category: 3
+- Saved pages in this category: 5
 - Examples discovered:
   - Giving - Ada Bible Church — <https://www.adabible.org/giving>
   - Generosity Changes Lives – Frank’s Story - Ada Bible Church — <https://www.adabible.org/generosity>
   - Make a Gift | My Ada Bible — <https://www.adabible.org/give>
+  - Giving Tables - Ada Bible Church — <https://www.adabible.org/givingtables>
+  - Giving Joyful Thanks - Ada Bible Church — <https://www.adabible.org/btw/giving-joyful-thanks>
 
 ### Jobs / careers — OK
 - Is there a discoverable jobs/careers page?
 - Saved pages in this category: 18
 - Examples discovered:
   - Jobs - Ada Bible Church — <https://www.adabible.org/jobs>
-  - Executive Assistant - Ada Bible Church — <https://www.adabible.org/jobs/executive-assistant-2>
+  - Private Chef - Ada Bible Church — <https://www.adabible.org/jobs/private-chef>
   - Full-time - Ada Bible Church — <https://www.adabible.org/jobs/type/full-time>
-  - Executive Assistant - Ada Bible Church — <https://www.adabible.org/jobs/executive-assistant>
+  - Painters - Ada Bible Church — <https://www.adabible.org/jobs/painters>
   - Healthcare - Ada Bible Church — <https://www.adabible.org/jobs/category/healthcare>
 
 ## Local SEO & AI-search readiness
@@ -93,8 +95,8 @@ Saved pages: **175** / attempted 175. Skipped: 15. Duplicates: 1.
 - Sermons with rich Schema.org metadata (Sermon/Event/Video/Article): 0/18
 - Pages with noindex (skipped from mirror): 0
 - Pages with canonical-duplicate skip: 0
-- Total internal links discovered: 7187
-- Average internal-link fan-out per page: 41.1
+- Total internal links discovered: 7388
+- Average internal-link fan-out per page: 42.2
 - Pages duplicate-body flagged: 1
 
 ## Recommendations

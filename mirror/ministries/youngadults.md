@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/youngadults"
 title: "Young Adults - Ada Bible Church"
 description: "Leading young adults into a relationship with God and His church that transforms them into Christlikeness"
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "ministry"
 depth: 1
 canonical_url: "https://www.adabible.org/youngadults/"
@@ -34,23 +34,6 @@ Whatever campus you attend and whatever ministry area you volunteer in at Ada Bi
 
 ### ABYA | Events
 
-#### June Events
-
-**Outdoor Game Night & Bonfire**  
-When: Thursday June 4, 2026
-
-Where: Warehouse outdoor space
-
-Time: 7-10 PM
-
-[Register Here](https://my.adabible.org/registration/ya-bonfiregamenight-26 "https://my.adabible.org/registration/ya-bonfiregamenight-26")
-
-**Pickleball Tournament  
-**When: Tuesday June 9, 2026  
-Where: [Ada Park](https://share.google/9WodUrOI4gCL7wdnQ)  
-Time: 6-9 PM  
-[Register Here](https://my.adabible.org/registration/ya-pickleball-26 "https://my.adabible.org/registration/ya-bonfiregamenight-26")
-
 #### July & August Events
 
 **Beach Night**  
@@ -70,18 +53,6 @@ Where: [Saugatuck Dunes State Park](https://share.google/G0XJcTbMclaSX1uwu)
 Time: 7-9:30 PM
 
 [Register Here](https://my.adabible.org/registration/ya-beachhike-26 "https://my.adabible.org/registration/ya-bonfiregamenight-26")
-
-#### ABYA Short-Term Small Groups
-
-**Relationship Series by The Porch**
-
-Join a 5-week small group designed for young adults (18–30s)
-
-When: Every Sunday night in May (May 3–31)  
-Time: 7–9:00 PM  
-Where: Ada Bible Church | [The Warehouse](https://app.asana.com/1/1204679595233563/project/1204827793295343/task/1205899690305287)
-
-[Learn More](https://my.adabible.org/registration/ya-stg2026)
 
 ### Small Groups
 

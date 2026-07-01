@@ -1,45 +1,85 @@
 ---
-source_url: "https://www.adabible.org/sermons/easter-2026"
+source_url: "https://www.adabible.org/series/easter-2026"
 title: "Easter 2026 - Ada Bible Church"
-description: "Pastor Aaron celebrates Easter by exploring the heart, power, and resurrection of Jesus through the story of Lazarus in John 11 and 20. We discover that Jesus meets us exactly where we are—offering truth when our faith wavers and tears when our hearts break—because he is not distant from our pain but enters into it."
-crawl_date: "2026-05-19"
+description: "This is where we find life. The resurrection changes everything. It means death doesn't get the final word. It means hope isn't just wishful thinking. It means life—real, lasting, abundant life—is found in Jesus. Join us for Easter weekend as we celebrate the resurrection and the life only Jesus offers."
+crawl_date: "2026-07-01"
 content_type: "sermon_or_message"
 depth: 1
-canonical_url: "https://www.adabible.org/sermons/easter-2026/"
+canonical_url: "https://www.adabible.org/series/easter-2026/"
 schema_types: ["BreadcrumbList", "ListItem", "Organization", "WebPage", "ImageObject", "WebSite", "PostalAddress", "ContactPoint"]
-date_published: "2026-04-06T08:20:25-04:00"
+date_published: "2026-03-31T10:33:40-04:00"
 ---
 
 # Easter 2026 - Ada Bible Church
 
-### Series: Easter 2026
-
-## Easter 2026
+[< Back](javascript:history.back\(\))
 
 ### Share
 
--   [Share](https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.adabible.org%2F%3Fp%3D60435)
--   [Tweet](https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.adabible.org%2F%3Fp%3D60435&text=Easter%202026%20by%20@adabible)
--   [Email](<mailto:?subject=Ada Bible: Easter 2026&body=Check out this post from Ada Bible: https://www.adabible.org/?p=60435>)
+-   [Share](https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.adabible.org%2F%3Fp%3D60415)
+-   [Tweet](https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.adabible.org%2F%3Fp%3D60415&text=Easter%202026%20by%20@adabible)
+-   [Email](<mailto:?subject=Ada Bible: Easter 2026&body=Check out this post from Ada Bible: https://www.adabible.org/?p=60415>)
 
-### About
+### About This Series
 
-Pastor Aaron celebrates Easter by exploring the heart, power, and resurrection of Jesus through the story of Lazarus in John 11 and 20. We discover that Jesus meets us exactly where we are—offering truth when our faith wavers and tears when our hearts break—because he is not distant from our pain but enters into it. We learn that just as Lazarus couldn’t raise himself, we are powerless to save ourselves, but Jesus holds the power to defeat sin and death through his resurrection. We are challenged to trust in the risen Christ who offers new life now and the certain hope that he will one day make all things new.
+This is where we find life.
+
+The resurrection changes everything. It means death doesn’t get the final word. It means hope isn’t just wishful thinking. It means life—real, lasting, abundant life—is found in Jesus.
+
+Join us for Easter weekend as we celebrate the resurrection and the life only Jesus offers.
 
 ### Dates
 
-2026-04-05
+04.03-04.05.26
 
 ### By
 
 Aaron Buer
 
+### Topics
+
+Easter, Hope, Jesus, Promise
+
 ### Scripture
 
-John 11:17-44
+John 11:25a
 
-[Show Resources](https://www.adabible.org/sermons/easter-2026/#!)
+### Watch This Series
 
-### Resources
+01
 
-[Beyond the Weekend](https://www.adabible.org/btw-series/easter-2026/) [Sermon Discussion](https://www.adabible.org/resources/april-4-5-easter/) [Download Audio](https://s3.amazonaws.com/cdn.adabible.org/adabible/media/Sermon%20Audio/mp3s/2026/2026-04.05Aaron.mp3) [Listen on Spotify](https://open.spotify.com/show/1QH1lpskwMXLGlGIDnIXDg) [Itunes Audio Podcast](https://podcasts.apple.com/us/podcast/ada-bible-church-podcast/id364932371) [John 11:17-44](https://www.bible.com/bible/111/JHN.11.17-44.niv)
+#### Easter 2026
+
+##### Speaker:
+
+Aaron Buer
+
+##### Date:
+
+2026-04-05
+
+[
+
+### Visit Us
+
+Find the campus nearest you!
+
+Find out more
+
+](https://www.adabible.org/visit/) [
+
+### Join a Group
+
+Find out more about small groups or find your next group.
+
+Learn More
+
+](https://www.adabible.org/groups) [
+
+### Give
+
+Give to support the ministries of Ada Bible Church.
+
+Give Now
+
+](https://give.church/yp6j16o/give)

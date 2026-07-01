@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/jobs/category/nanny-childcare"
 title: "Nanny / Childcare - Ada Bible Church"
 description: ""
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "job"
 depth: 1
 canonical_url: "https://www.adabible.org/jobs/category/nanny-childcare/"
@@ -16,105 +16,105 @@ schema_types: ["BreadcrumbList", "ListItem", "CollectionPage", "Organization", "
 |  |  |  |  |  |
 | --- | --- | --- | --- | --- |
 | 
-### [Executive Assistant](https://www.adabible.org/jobs/executive-assistant-2/)
+### [Women’s Center Director (MSW)](https://www.adabible.org/jobs/womens-center-director-msw/)
 
- |  | _Category:_ [Full-time](https://www.adabible.org/jobs/type/full-time/) | _Posted on:_ May. 18 | [View Job](https://www.adabible.org/jobs/executive-assistant-2/) |
+Alpha Grand Rapids | Grand Rapids | _Category:_ [Full-time](https://www.adabible.org/jobs/type/full-time/) | _Posted on:_ Jun. 26 | [View Job](https://www.adabible.org/jobs/womens-center-director-msw/) |
 | 
 
-### [Executive Assistant](https://www.adabible.org/jobs/executive-assistant/)
+### [Painters](https://www.adabible.org/jobs/painters/)
 
- |  | _Category:_ [Full-time](https://www.adabible.org/jobs/type/full-time/) | _Posted on:_ May. 15 | [View Job](https://www.adabible.org/jobs/executive-assistant/) |
+Painting Contractor |  | _Category:_ [Full-time](https://www.adabible.org/jobs/type/full-time/) | _Posted on:_ Jun. 26 | [View Job](https://www.adabible.org/jobs/painters/) |
 | 
 
-### [Chiropractic Assistant](https://www.adabible.org/jobs/chiropractic-assistant-3/)
+### [Preschool Teacher](https://www.adabible.org/jobs/preschool-teacher/)
 
-Burkhart Chiropractic | Caledonia | _Category:_ [Full-time](https://www.adabible.org/jobs/type/full-time/) | _Posted on:_ May. 13 | [View Job](https://www.adabible.org/jobs/chiropractic-assistant-3/) |
+ |  | _Category:_ [Part-time](https://www.adabible.org/jobs/type/part-time/) | _Posted on:_ Jun. 24 | [View Job](https://www.adabible.org/jobs/preschool-teacher/) |
 | 
 
-### [Academic Services Coordinator](https://www.adabible.org/jobs/academic-services-coordinator/)
+### [Science and Math Teacher](https://www.adabible.org/jobs/science-and-math-teacher/)
 
-Calvin Theological Seminary | Grand Rapids | _Category:_ [Full-time](https://www.adabible.org/jobs/type/full-time/) | _Posted on:_ May. 13 | [View Job](https://www.adabible.org/jobs/academic-services-coordinator/) |
+ISJ Academy | Grand Rapids | _Category:_ [Part-time](https://www.adabible.org/jobs/type/part-time/) | _Posted on:_ Jun. 24 | [View Job](https://www.adabible.org/jobs/science-and-math-teacher/) |
 | 
 
-### [Facilities Manager](https://www.adabible.org/jobs/facilities-manager/)
+### [Residential Property Manager](https://www.adabible.org/jobs/residential-property-manager/)
 
-Calvin Theological Seminary | Grand Rapids | _Category:_ [Full-time](https://www.adabible.org/jobs/type/full-time/) | _Posted on:_ May. 13 | [View Job](https://www.adabible.org/jobs/facilities-manager/) |
+RDV Corporation | Grand Rapids | _Category:_ [Full-time](https://www.adabible.org/jobs/type/full-time/) | _Posted on:_ Jun. 24 | [View Job](https://www.adabible.org/jobs/residential-property-manager/) |
 | 
 
-### [Tax Manager – Individuals & Trusts](https://www.adabible.org/jobs/tax-manager-individuals/)
+### [Residential Housekeeper](https://www.adabible.org/jobs/private-housekeeper/)
 
-RDV Corporation | Grand Rapids | _Category:_ [Full-time](https://www.adabible.org/jobs/type/full-time/) | _Posted on:_ May. 11 | [View Job](https://www.adabible.org/jobs/tax-manager-individuals/) |
+RDV Corporation | Grand Rapids | _Category:_ [Full-time](https://www.adabible.org/jobs/type/full-time/) | _Posted on:_ Jun. 24 | [View Job](https://www.adabible.org/jobs/private-housekeeper/) |
 | 
 
-### [Manager of Trusts and Estates](https://www.adabible.org/jobs/manager-of-trusts-and-estates/)
+### [Manufacturing Operator – General](https://www.adabible.org/jobs/manufacturing-operator-general/)
 
-RDV Corporation | Grand Rapids | _Category:_ [Full-time](https://www.adabible.org/jobs/type/full-time/) | _Posted on:_ May. 11 | [View Job](https://www.adabible.org/jobs/manager-of-trusts-and-estates/) |
+Tekton | Grand Rapids | _Category:_ [Full-time](https://www.adabible.org/jobs/type/full-time/) | _Posted on:_ Jun. 24 | [View Job](https://www.adabible.org/jobs/manufacturing-operator-general/) |
 | 
 
-### [Executive Pastor/Director](https://www.adabible.org/jobs/executive-pastor-director/)
+### [Manufacturing Operator – Sewing](https://www.adabible.org/jobs/manufacturing-operator-sewing/)
 
-Magnify Church | Rockford | _Category:_ [Full-time](https://www.adabible.org/jobs/type/full-time/) | _Posted on:_ May. 7 | [View Job](https://www.adabible.org/jobs/executive-pastor-director/) |
+Tekton | Grand Rapids | _Category:_ [Full-time](https://www.adabible.org/jobs/type/full-time/) | _Posted on:_ Jun. 24 | [View Job](https://www.adabible.org/jobs/manufacturing-operator-sewing/) |
 | 
 
-### [Material Handler](https://www.adabible.org/jobs/material-handler/)
+### [Manufacturing Operator – CNC](https://www.adabible.org/jobs/manufacturing-operator-cnc/)
 
-Buskirk Lumber | Freeport | _Category:_ [Full-time](https://www.adabible.org/jobs/type/full-time/) | _Posted on:_ May. 7 | [View Job](https://www.adabible.org/jobs/material-handler/) |
+Tekton | Grand Rapids | _Category:_ [Full-time](https://www.adabible.org/jobs/type/full-time/) | _Posted on:_ Jun. 24 | [View Job](https://www.adabible.org/jobs/manufacturing-operator-cnc/) |
 | 
 
-### [Now Hiring: Independent Cleaning Professional (1099)](https://www.adabible.org/jobs/now-hiring-independent-cleaning-professional-1099-2/)
+### [Manufacturing Operator – Finishing](https://www.adabible.org/jobs/manufacturing-operator-finishing/)
 
-Klein Cleaning |  | _Category:_ [Part-time](https://www.adabible.org/jobs/type/part-time/) | _Posted on:_ May. 5 | [View Job](https://www.adabible.org/jobs/now-hiring-independent-cleaning-professional-1099-2/) |
+Tekton | Grand Rapids | _Category:_ [Full-time](https://www.adabible.org/jobs/type/full-time/) | _Posted on:_ Jun. 24 | [View Job](https://www.adabible.org/jobs/manufacturing-operator-finishing/) |
 | 
 
-### [Masonry Laborer/Tender](https://www.adabible.org/jobs/masonry-laborer-tender/)
+### [On-Call Nanny](https://www.adabible.org/jobs/on-call-nanny/)
 
- |  | _Category:_ [Seasonal/Temporary](https://www.adabible.org/jobs/type/seasonal-temporary/) | _Posted on:_ May. 5 | [View Job](https://www.adabible.org/jobs/masonry-laborer-tender/) |
+VA Enterprises, LLC | Grand Rapids | _Category:_ [Seasonal/Temporary](https://www.adabible.org/jobs/type/seasonal-temporary/) | _Posted on:_ Jun. 20 | [View Job](https://www.adabible.org/jobs/on-call-nanny/) |
 | 
 
-### [Now Hiring: Independent Cleaning Professional (1099)](https://www.adabible.org/jobs/now-hiring-independent-cleaning-professional-1099/)
+### [Teacher/Aide Preschool](https://www.adabible.org/jobs/teacher-aide-preschool/)
 
- |  | _Category:_ [Part-time](https://www.adabible.org/jobs/type/part-time/) | _Posted on:_ May. 5 | [View Job](https://www.adabible.org/jobs/now-hiring-independent-cleaning-professional-1099/) |
+ |  | _Category:_ [Part-time](https://www.adabible.org/jobs/type/part-time/) | _Posted on:_ Jun. 20 | [View Job](https://www.adabible.org/jobs/teacher-aide-preschool/) |
 | 
 
-### [Wellness Sales Associate](https://www.adabible.org/jobs/wellness-sales-associate-2/)
+### [Lawn Care Professional](https://www.adabible.org/jobs/lawn-care-maintenance-professional/)
 
-beem light sauna | Grand Rapids | _Category:_ [Part-time](https://www.adabible.org/jobs/type/part-time/) | _Posted on:_ May. 5 | [View Job](https://www.adabible.org/jobs/wellness-sales-associate-2/) |
+Fairway Property Services LLC | Jenison | _Category:_ [Contract](https://www.adabible.org/jobs/type/contract/) | _Posted on:_ Jun. 20 | [View Job](https://www.adabible.org/jobs/lawn-care-maintenance-professional/) |
 | 
 
-### [Sauna Attendant](https://www.adabible.org/jobs/sauna-attendant/)
+### [HR Assistant (P/T 20-24 hours/Week)](https://www.adabible.org/jobs/hr-assistant-p-t-20-24-hours-week/)
 
- |  | _Category:_ [Part-time](https://www.adabible.org/jobs/type/part-time/) | _Posted on:_ May. 5 | [View Job](https://www.adabible.org/jobs/sauna-attendant/) |
+CURE International | Grand Rapids | _Category:_ [100% Commission](https://www.adabible.org/jobs/type/100-commission/) | _Posted on:_ Jun. 20 | [View Job](https://www.adabible.org/jobs/hr-assistant-p-t-20-24-hours-week/) |
 | 
 
-### [Volunteer Advocate](https://www.adabible.org/jobs/volunteer-advocate/)
+### [Grants & Payroll Manager](https://www.adabible.org/jobs/grants-payroll-manager/)
 
- |  | _Category:_ [Volunteer](https://www.adabible.org/jobs/type/volunteer/) | _Posted on:_ Apr. 30 | [View Job](https://www.adabible.org/jobs/volunteer-advocate/) |
+Kids' Food Basket | Grand Rapids | _Category:_ [Full-time](https://www.adabible.org/jobs/type/full-time/) | _Posted on:_ Jun. 16 | [View Job](https://www.adabible.org/jobs/grants-payroll-manager/) |
 | 
 
-### [Major Gift Officer](https://www.adabible.org/jobs/major-gift-officer/)
+### [Performing Arts Program Assistant](https://www.adabible.org/jobs/performing-arts-program-assistant-3/)
 
-SpringHill Camp | Evart | _Category:_ [Full-time](https://www.adabible.org/jobs/type/full-time/) | _Posted on:_ Apr. 30 | [View Job](https://www.adabible.org/jobs/major-gift-officer/) |
+Helping Inspire Students Creative Academy | Grand Rapids | _Category:_ [Volunteer](https://www.adabible.org/jobs/type/volunteer/) | _Posted on:_ Jun. 16 | [View Job](https://www.adabible.org/jobs/performing-arts-program-assistant-3/) |
 | 
 
-### [Lead Young 3’s Teacher](https://www.adabible.org/jobs/lead-young-3s-teacher/)
+### [Dispute Intake Analyst – 11:45am – 8:15pm Monday-Friday](https://www.adabible.org/jobs/dispute-intake-analyst-1145am-815pm-monday-friday/)
 
-Big Steps Little Feet Christian Early Learning & Nature Preschool | Ada | _Category:_ [Full-time](https://www.adabible.org/jobs/type/full-time/) | _Posted on:_ Apr. 30 | [View Job](https://www.adabible.org/jobs/lead-young-3s-teacher/) |
+Fifth Third Bank | Grand Rapids | _Category:_ [Full-time](https://www.adabible.org/jobs/type/full-time/) | _Posted on:_ Jun. 16 | [View Job](https://www.adabible.org/jobs/dispute-intake-analyst-1145am-815pm-monday-friday/) |
 | 
 
-### [Food Pantry Co-Coordinator](https://www.adabible.org/jobs/food-pantry-co-coordinator/)
+### [Part-Time Facilities Team Member](https://www.adabible.org/jobs/part-time-facilities-team-member/)
 
-North End Community Ministry | Grand Rapids | _Category:_ [Part-time](https://www.adabible.org/jobs/type/part-time/) | _Posted on:_ Apr. 30 | [View Job](https://www.adabible.org/jobs/food-pantry-co-coordinator/) |
+Keystone Community Church | Ada | _Category:_ [Part-time](https://www.adabible.org/jobs/type/part-time/) | _Posted on:_ Jun. 10 | [View Job](https://www.adabible.org/jobs/part-time-facilities-team-member/) |
 | 
 
-### [Caregiver](https://www.adabible.org/jobs/caregiver-2/)
+### [Volunteer Experience Steward – AmeriCorps](https://www.adabible.org/jobs/volunteer-steward-americorps/)
 
-Self | Grand Rapids | _Category:_ [100% Commission](https://www.adabible.org/jobs/type/100-commission/) | _Posted on:_ Apr. 30 | [View Job](https://www.adabible.org/jobs/caregiver-2/) |
+Kids' Food Basket | Grand Rapids | _Category:_ [Seasonal/Temporary](https://www.adabible.org/jobs/type/seasonal-temporary/) | _Posted on:_ Jun. 9 | [View Job](https://www.adabible.org/jobs/volunteer-steward-americorps/) |
 | 
 
-### [Residential Cleaning](https://www.adabible.org/jobs/residential-cleaning/)
+### [Education Steward – AmeriCorps](https://www.adabible.org/jobs/education-steward-americorp/)
 
-Dorrie's Done Right Cleaning | Grand Rapids | _Category:_ [Part-time](https://www.adabible.org/jobs/type/part-time/) | _Posted on:_ Apr. 30 | [View Job](https://www.adabible.org/jobs/residential-cleaning/) |
+Kids' Food Basket | Grand Rapids | _Category:_ [Seasonal/Temporary](https://www.adabible.org/jobs/type/seasonal-temporary/) | _Posted on:_ Jun. 9 | [View Job](https://www.adabible.org/jobs/education-steward-americorp/) |
 
-Page 1 of 8
+Page 1 of 9
 
 [Next Page »](https://www.adabible.org/jobs/category/nanny-childcare/?&page_num=2)

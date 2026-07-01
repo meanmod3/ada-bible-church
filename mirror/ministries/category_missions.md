@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/category/missions"
 title: "Missions - Ada Bible Church"
 description: ""
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "ministry"
 depth: 1
 canonical_url: "https://www.adabible.org/category/missions/"
@@ -21,7 +21,7 @@ schema_types: ["BreadcrumbList", "ListItem", "CollectionPage", "Organization", "
     
 -   ## [Giving Tables](https://www.adabible.org/givingtables/)
     
-    Giving Tables February 7-22 What are Giving Tables? They are an opportunity to support families in the West Michigan area through partnerships with local mission organizations. Together as a church we help meet needs in the West Michigan area. You can support those in our community who are in a season of need by providing \[…\]
+    Giving Tables What are Giving Tables? They are an opportunity to support families in the West Michigan area through partnerships with local mission organizations. Together as a church we help meet needs in the West Michigan area. Fill the Bus  July 11-26  Let’s help students in our community start the school year ready to learn.  Each \[…\]
     
     [View](https://www.adabible.org/givingtables/)
     

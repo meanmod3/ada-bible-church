@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/marriage"
 title: "Marriage - Ada Bible Church"
 description: ""
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "ministry"
 depth: 1
 canonical_url: "https://www.adabible.org/marriage/"
@@ -31,11 +31,9 @@ Ada Bible Marriages is a discipleship ministry **helping** couples place Jesu
 
 #### Re|engage Small Groups
 
-Groups are full for this session, but we will be launching them again in the fall.
-
 Re|engage is a Christ-centered marriage journey that meets you wherever you are—thriving, surviving or somewhere in between. Through weekly teaching and honest small group conversations led by couples who have been there, you will explore God’s design for marriage and apply biblical truth in real, everyday ways.
 
-Check back this summer for fall registration details.
+[Register Here](https://my.adabible.org/registration/marriage-groups-fall-2026)
 
 #### Marriage Mentoring
 

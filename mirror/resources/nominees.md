@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/nominees"
 title: "Nominee Bios - Ada Bible Church"
 description: "Each spring, church members are asked to affirm the Elder and Deacon nominees and the annual budget. We encourage members to respond online using the 2026-27 BALLOT link below. Please phone the church office (616-868-7005) if you’d like a mailed paper ballot (to be returned by mail). All ballots are due no later than Friday,"
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "devotional"
 depth: 1
 canonical_url: "https://www.adabible.org/nominees/"

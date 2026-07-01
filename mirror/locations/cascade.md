@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/locations/cascade"
 title: "Cascade Campus - Ada Bible Church"
 description: "Located minutes from the intersection of Cascade Road and 28th Street in Ada, Michigan, our Cascade Campus of Ada Bible Church offers several unique places to worship in each weekend. The Auditorium seats about 800 people with a live band for music and live teaching from the stage. The Studio seats around 250. American Sign"
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "location"
 depth: 1
 canonical_url: "https://www.adabible.org/locations/cascade/"

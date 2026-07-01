@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/locations/kentwood"
 title: "Kentwood Campus - Ada Bible Church"
 description: "The Kentwood Campus of Ada Bible Church is situated on the south side of Grand Rapids off of M-6 and Kalamazoo Avenue. Our church family serves the communities of Caledonia, Alto, Kentwood and surrounding communities. This campus has two venues. The Auditorium seats about 700 people with live music and a video feed to the weekend"
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "location"
 depth: 1
 canonical_url: "https://www.adabible.org/locations/kentwood/"

@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/giving"
 title: "Giving - Ada Bible Church"
 description: "Your gifts matter. Thank you for faithfully and joyfully helping us provide for the needs of the church and the community. You can give three ways: Give during the service. Text “Give” to 1(616) 344-4483 and follow the instructions. Pay online by clicking here."
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "giving"
 depth: 1
 canonical_url: "https://www.adabible.org/giving/"

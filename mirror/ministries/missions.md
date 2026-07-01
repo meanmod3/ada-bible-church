@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/missions"
 title: "Missions - Ada Bible Church"
 description: "The Local Church is the Hope of the World!"
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "ministry"
 depth: 1
 canonical_url: "https://www.adabible.org/missions/"

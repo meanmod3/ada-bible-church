@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/generosity"
 title: "Generosity Changes Lives – Frank’s Story - Ada Bible Church"
 description: ""
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "giving"
 depth: 1
 canonical_url: "https://www.adabible.org/generosity-changes-lives-franks-story/"

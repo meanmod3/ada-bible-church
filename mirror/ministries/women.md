@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/women"
 title: "Women’s Ministry - Ada Bible Church"
 description: "When we journey together, we grow. Find your place to study God's Word and build community in Ada Bible Women's Groups, Ada Bible Moms and more."
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "ministry"
 depth: 1
 canonical_url: "https://www.adabible.org/women/"
@@ -47,21 +47,6 @@ Journeying together to restore hope and healing.
 If you, or a woman you know, is walking through the trauma of a spouse’s sexual brokenness (including addiction to porn or unfaithfulness) we would love to invite you to our Restore Small Groups.
 
 [Learn More](https://my.adabible.org/registration/restore-winter2026)
-
-#### Women's Summer Study
-
-Join a Summer Study with Ada Bible Women and grow in God’s Word while connecting with a supportive community of women. These groups will meet off campus at a date/time to be determined by the group.
-
-**_Hopeful-ish_** by Scarlet Hiltibidal is for anyone living in the in-between—holding onto faith while navigating disappointment, doubt, or unmet expectations. With honesty, humor, and biblical encouragement, this book reminds us that hope doesn’t have to be perfect to be real. Even a “hopeful-ish” heart is enough for God to work with.
-
-**Launch Event**
-
--   Date: Monday, June 1st
--   Time: 6:30-8 PM
--   Location: All Ada Bible Church Campuses
--   Who: Those looking to jump into a newly formed women’s group
-
-[Learn More](https://my.adabible.org/summerstudy)
 
 ### Small Groups
 

@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/btw-series/easter-2026"
 title: "Easter 2026 - Ada Bible Church"
 description: ""
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "devotional"
 depth: 1
 canonical_url: "https://www.adabible.org/btw-series/easter-2026/"
@@ -22,10 +22,10 @@ date_published: "2026-04-02T14:50:23-04:00"
 
 ### Recent Series
 
+ [Beyond The Weekend: Parables](https://www.adabible.org/btw-series/beyond-the-weekend-parables/)
+
  [Beyond The Weekend: Powerful Prayers](https://www.adabible.org/btw-series/powerful-prayers/)
 
  [Beyond The Weekend: You Asked For It Vol. 2](https://www.adabible.org/btw-series/you-asked-for-it-vol-2/)
 
  [Beyond the Weekend: Life and Where We Find It](https://www.adabible.org/btw-series/life-and-where-we-find-it/)
-
- [Beyond the Weekend: Armor of God](https://www.adabible.org/btw-series/armor-of-god/)

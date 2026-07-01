@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/resources/june-17-18-the-solider"
 title: "June 17/18 The Soldier - Ada Bible Church"
 description: "THREE THINGS TO KNOW DON'T MISS THIS Keep up with WHAT’S HAPPENING AT ADA BIBLE this summer. Wherever your summer travels take you—visit adabible.info to see current information and events, share prayer requests or give. GROUP VALUES This June, we’re focusing on CARE. How we care for each other can show the world what Jesus"
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "general_page"
 depth: 1
 canonical_url: "https://www.adabible.org/resources/june-17-18-the-solider/"

@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/series/powerful-prayers"
 title: "Powerful Prayers - Ada Bible Church"
 description: "Powerful Prayers A 7-Week Series | May 10–June 21 What does it really mean to pray? Prayer is one of those things most people think about but aren't sure they're doing right. Is God actually listening? Does it matter what you say? Does prayer even work? This series digs into some of the most powerful prayers"
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "sermon_or_message"
 depth: 1
 canonical_url: "https://www.adabible.org/series/powerful-prayers/"
@@ -69,6 +69,66 @@ Aaron Buer
 ##### Date:
 
 2026-05-17
+
+03
+
+#### Overwhelmed
+
+##### Speaker:
+
+Jeff Manion
+
+##### Date:
+
+2026-05-26
+
+04
+
+#### Solomon’s Prayer of Dedication
+
+##### Speaker:
+
+Aaron Buer
+
+##### Date:
+
+2026-05-31
+
+05
+
+#### Insightful Love
+
+##### Speaker:
+
+Jeff Manion
+
+##### Date:
+
+2026-06-07
+
+06
+
+#### Daniel’s Prayer
+
+##### Speaker:
+
+Aaron Buer
+
+##### Date:
+
+2026-06-14
+
+07
+
+#### Paul’s Prayer
+
+##### Speaker:
+
+Aaron Buer
+
+##### Date:
+
+2026-06-21
 
 [
 

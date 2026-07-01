@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/series/the-land-between"
 title: "The Land Between - Ada Bible Church"
 description: "In Land Between, Pastor Jeff Manion and other teachers, use the story of Israel’s wanderings to show us how to respond to God in difficult transitions. We learn that God is with us in these difficult transitions and they provide a unique opportunity for spiritual growth."
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "sermon_or_message"
 depth: 1
 canonical_url: "https://www.adabible.org/series/the-land-between/"

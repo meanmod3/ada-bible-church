@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/series/people-of-the-way"
 title: "People of the Way - Ada Bible Church"
 description: ""
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "sermon_or_message"
 depth: 1
 canonical_url: "https://www.adabible.org/series/people-of-the-way/"

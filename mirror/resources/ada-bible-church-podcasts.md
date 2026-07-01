@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/ada-bible-church-podcasts"
 title: "Ada Bible Church Podcasts - Ada Bible Church"
 description: "Beyond the Weekend Podcast: Take your weekend services experience deeper with the Beyond the Weekend Podcast, a dynamic conversation that unpacks and explores our sermons. Join our teaching pastors and Ada Bible staff members as they dive into Scripture, share personal insights and discuss practical ways to live out these teachings throughout your week. Whether"
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "devotional"
 depth: 1
 canonical_url: "https://www.adabible.org/ada-bible-church-podcasts/"

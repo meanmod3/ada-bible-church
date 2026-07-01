@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/locations/east-paris"
 title: "East Paris Campus - Ada Bible Church"
 description: "The East Paris Campus of Ada Bible Church is just minutes from 28th Street, East Grand Rapids and central Grand Rapids area. The Auditorium seats about 900 people with live music and a video feed to the weekend teaching. East Paris Service Times: Sunday at 9:00 AM + 11:00 AM _________________________________________________________ American Sign Language (ASL) interpreter available Saturdays"
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "location"
 depth: 1
 canonical_url: "https://www.adabible.org/locations/east-paris/"

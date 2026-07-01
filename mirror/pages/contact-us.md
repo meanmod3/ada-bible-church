@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/contact-us"
 title: "Contact Us - Ada Bible Church"
 description: "Have questions? We would love to connect you with someone who can answer them. Contact our friendly office staff will help you find the right person to answer any questions you might have about Ada Bible, our beliefs, our ministries, jobs and how to signup to attend an event."
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "contact"
 depth: 1
 canonical_url: "https://www.adabible.org/contact-us/"

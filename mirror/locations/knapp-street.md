@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/locations/knapp-street"
 title: "Knapp Street Campus - Ada Bible Church"
 description: "Located on the north side of Grand Rapids, Michigan, halfway between Rockford and downtown, our Knapp Street Campus of Ada Bible Church is close to Highway 96, East Beltline Avenue and Knapp Street Corner. Completed in 2012, this campus has two venues. The Auditorium seats about 800 people with live music and a video feed to"
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "location"
 depth: 1
 canonical_url: "https://www.adabible.org/locations/knapp-street/"

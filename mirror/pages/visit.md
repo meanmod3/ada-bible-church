@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/visit"
 title: "Visit - Ada Bible Church"
 description: "Weekends at Ada Bible Church Sundays are the primary way we gather as a church. Each service includes worship, a message from the Bible, prayer and time to respond to what God is doing in our lives. We design our services to make faith practical at every stage of life—and we’d love for you to"
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "general_page"
 depth: 1
 canonical_url: "https://www.adabible.org/visit/"

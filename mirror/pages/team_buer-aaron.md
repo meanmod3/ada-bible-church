@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/team/buer-aaron"
 title: "Aaron Buer - Ada Bible Church"
 description: "Aaron provides leadership for the Weekend Ministries at Ada Bible. Most of his time is devoted to studying and writing curriculum, teaching, and navigating the challenges of a multi-site church. Aaron and his wife have five awesome and unique kids. He spends his free time devoted to them. Whenever he does find free time, he"
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "general_page"
 depth: 1
 canonical_url: "https://www.adabible.org/team/buer-aaron/"

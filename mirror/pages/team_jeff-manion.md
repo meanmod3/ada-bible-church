@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/team/jeff-manion"
 title: "Jeff Manion - Ada Bible Church"
 description: "Jeff Manion is the Teaching Pastor of Ada Bible where he has served for over forty years. He is the author of The Land Between, Satisfied and Dream Big, Think Small. His great joy is digging deeply into Scripture and passionately teaching the story of the Bible in a clear and relevant way. Jeff enjoys"
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "general_page"
 depth: 1
 canonical_url: "https://www.adabible.org/team/jeff-manion/"

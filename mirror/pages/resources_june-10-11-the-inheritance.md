@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/resources/june-10-11-the-inheritance"
 title: "June 10/11 The Inheritance - Ada Bible Church"
 description: "THREE THINGS TO KNOW DON'T MISS THIS Looking for a way to serve this summer? Join others for our LOCAL MISSIONS SHORT-TERM SMALL GROUP to serve community ministries. Groups are six weeks long. We have various projects available, and you’ll work directly with Grand Rapids area ministries. Sign up at adabible.org/info/upcoming-events. GROUP VALUES This June,"
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "general_page"
 depth: 1
 canonical_url: "https://www.adabible.org/resources/june-10-11-the-inheritance/"

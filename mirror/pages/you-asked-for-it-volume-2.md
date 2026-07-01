@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/you-asked-for-it-volume-2"
 title: "You Asked For It Volume 2 - Ada Bible Church"
 description: "Real Questions. Biblical Answers. Practical Faith. You asked questions. We're diving into answers. And if you're asking about it, chances are, you're not the only one. ABOUT THE SERIES Join us for \"You Asked for It Volume 2,\" a sermon series built around real questions from our church—questions about God, faith, and the Bible that impact everyday life. Whether you've been following Jesus for years or are just curious about"
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "general_page"
 depth: 1
 canonical_url: "https://www.adabible.org/you-asked-for-it-volume-2/"

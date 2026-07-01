@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/ballot"
 title: "Annual Membership Ballot - Ada Bible Church"
 description: "Annual Ballot Each year, we ask all Ada Bible Church members to affirm the Elder and Deacon nominees and the annual budget. Your participation in this process matters to us! Instead of paper copies, please complete your ballot online. If you need a paper ballot, contact the church at 616-868-7005 to have one mailed to"
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "devotional"
 depth: 1
 canonical_url: "https://www.adabible.org/ballot/"

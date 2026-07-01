@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/serving"
 title: "Serving - Ada Bible Church"
 description: "Ada Bible Church Serving Grand Rapids"
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "ministry"
 depth: 1
 canonical_url: "https://www.adabible.org/serving/"

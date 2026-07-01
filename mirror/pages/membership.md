@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/membership"
 title: "Become a Member - Ada Bible Church"
 description: "Why is membership important to you and to Ada Bible Church? Membership is more than calling Ada Bible your home church. It allows us to formally align with what our church believes and how we strive to carry out God’s mission for us. Church membership means we commit to taking care of each other. You"
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "general_page"
 depth: 1
 canonical_url: "https://www.adabible.org/next-steps/membership/"

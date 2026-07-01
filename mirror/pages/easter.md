@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/easter"
 title: "Easter at Ada Bible - Ada Bible Church"
 description: "This is where we find life. The resurrection changes everything. It means death doesn't get the final word. It means hope isn't just wishful thinking. It means life—real, lasting, abundant life—is found in Jesus.Join us for Easter weekend as we celebrate the resurrection and the life only Jesus offers. Easter Service Info Easter is more"
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "general_page"
 depth: 1
 canonical_url: "https://www.adabible.org/easter/"
@@ -75,6 +75,46 @@ Easter services are the perfect opportunity to invite the people you care about.
 **West Satellite  
 **10:00 AM
 
+<table><tbody><tr><td><kbd aria-label="Left arrow">←</kbd></td><td aria-label="Move left.">Move left</td></tr><tr><td><kbd aria-label="Right arrow">→</kbd></td><td aria-label="Move right.">Move right</td></tr><tr><td><kbd aria-label="Up arrow">↑</kbd></td><td aria-label="Move up.">Move up</td></tr><tr><td><kbd aria-label="Down arrow">↓</kbd></td><td aria-label="Move down.">Move down</td></tr><tr><td><kbd>+</kbd></td><td aria-label="Zoom in.">Zoom in</td></tr><tr><td><kbd>-</kbd></td><td aria-label="Zoom out.">Zoom out</td></tr><tr><td><kbd>Home</kbd></td><td aria-label="Jump left by 75%.">Jump left by 75%</td></tr><tr><td><kbd>End</kbd></td><td aria-label="Jump right by 75%.">Jump right by 75%</td></tr><tr><td><kbd>Page Up</kbd></td><td aria-label="Jump up by 75%.">Jump up by 75%</td></tr><tr><td><kbd>Page Down</kbd></td><td aria-label="Jump down by 75%.">Jump down by 75%</td></tr></tbody></table>
+
+Sorry, we have no imagery here.
+
+Sorry, we have no imagery here.
+
+Sorry, we have no imagery here.
+
+Sorry, we have no imagery here.
+
+Sorry, we have no imagery here.
+
+Sorry, we have no imagery here.
+
+Sorry, we have no imagery here.
+
+Sorry, we have no imagery here.
+
+Sorry, we have no imagery here.
+
+Sorry, we have no imagery here.
+
+Sorry, we have no imagery here.
+
+Sorry, we have no imagery here.
+
+Sorry, we have no imagery here.
+
+Sorry, we have no imagery here.
+
+Sorry, we have no imagery here.
+
+Map data ©2026 Google
+
+Map data ©2026 Google
+
+[Terms](https://www.google.com/intl/en-US_US/help/terms_maps.html)
+
+[Report a map error](https://www.google.com/maps/@42.9638931,-85.6064554,10z/data=!10m1!1e1!12b1?source=apiv3&rapsrc=apiv3 "Report errors in the road map or imagery to Google")
+
 ## **We have a seat for you, and those you invite**
 
 Copy the image and text below to send to those you want to invite to Easter Weekend at Ada Bible Church. Clicking the button lets you add a link to this Easter page. 
@@ -84,3 +124,5 @@ Copy the image and text below to send to those you want to invite to Easter Week
 Join me for Easter at Ada Bible Church [adabible.org/easter](https://www.adabible.org/easter)
 
 [Copy our Easter Page to your Clipboard](https://www.adabible.org/easter/#)
+
+BESbswy

@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/watch"
 title: "Watch - Ada Bible Church"
 description: "Be encouraged in your faith. Watch our current series, most recent sermon or past messages here."
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "sermon_or_message"
 depth: 1
 canonical_url: "https://www.adabible.org/watch/"
@@ -16,11 +16,19 @@ date_published: "2016-10-17T14:07:30-04:00"
 
 Be encouraged in your faith. Watch our current series, most recent sermon or past messages here.
 
-[Current Series](https://www.adabible.org/series/powerful-prayers/)Latest Message
+[Current Series](https://www.adabible.org/series/parables/)Latest Message
 
 #### Filter:
 
 [
+
+### Parables
+
+06.27.26-08.09.26
+
+Watch Series
+
+](https://www.adabible.org/series/parables/) [
 
 ### Powerful Prayers
 
@@ -108,14 +116,6 @@ Watch Series
 
 Watch Series
 
-](https://www.adabible.org/series/taking-jesus-seriously/) [
+](https://www.adabible.org/series/taking-jesus-seriously/)
 
-### Confident
-
-05.31.25-06.29-25
-
-Watch Series
-
-](https://www.adabible.org/series/confident/)
-
-Page 1 of 131[2](https://www.adabible.org/watch/page/2/) [3](https://www.adabible.org/watch/page/3/) [4](https://www.adabible.org/watch/page/4/) [5](https://www.adabible.org/watch/page/5/) [Next ›](https://www.adabible.org/watch/page/2/) [Last »](https://www.adabible.org/watch/page/13/)
+Page 1 of 141[2](https://www.adabible.org/watch/page/2/) [3](https://www.adabible.org/watch/page/3/) [4](https://www.adabible.org/watch/page/4/) [5](https://www.adabible.org/watch/page/5/) [Next ›](https://www.adabible.org/watch/page/2/) [Last »](https://www.adabible.org/watch/page/14/)

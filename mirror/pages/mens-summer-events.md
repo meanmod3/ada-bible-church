@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/mens-summer-events"
 title: "Men’s Summer Events - Ada Bible Church"
 description: ""
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "general_page"
 depth: 1
 canonical_url: "https://www.adabible.org/mens-summer-events/"
@@ -16,12 +16,10 @@ date_published: "2026-04-22T14:22:40-04:00"
 
 ### Bella Vista Campus Men's Events
 
--   Tuesday, May 19 | 6:30-8:30PM
-    -   Cornhole Tournament
--   Tuesday, June 16 | 6:30-8:30PM
-    -   Bonfire & Cookout
 -   Saturday, July 18 | 8:00-9:00AM
     -   Men’s Breakfast
+
+[Register Here](https://my.adabible.org/registration/mensbreakfast2026)
 
 ### Cascade Campus Men's Events
 
@@ -32,14 +30,14 @@ date_published: "2026-04-22T14:22:40-04:00"
     -   Cascade Campus Courtyard
     -   Casual Gathering with Yard Games, Campfire, Grills, Food, & Snacks
 
+[Register for June 23 Event](https://my.adabible.org/registration/cc-mensoutdoorsummerevent)
+
 ### Knapp Street Campus Men's Events
 
--   Tuesday, May 26 | 6:30-8:30PM
-    -   Knapp Street Men’s Summer Gathering and Bonfire
--   Wednesday, June 24 | 6:30-8:30PM
+-   Thursday, July 30 | 6:30-8:30PM
     -   Knapp Street Men’s Cornhole Tournament
--   Thursday, July 30| 6:30-8:30PM
-    -   Knapp Street Men’s Summer Gathering and Bonfire
+
+[Register Here](https://my.adabible.org/registration/ks-cornholetournament)
 
 [Learn More about Men's Ministry](https://www.adabible.org/men/)
 

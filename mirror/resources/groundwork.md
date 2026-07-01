@@ -2,7 +2,7 @@
 source_url: "https://www.adabible.org/groundwork"
 title: "GROUNDWORK - Ada Bible Church"
 description: "GROUNDWORK Growing Healthy Relationships This January, discover how to build relationships that actually last. We're diving into Ephesians to explore God's design for healthy connections—from handling hurt to loving your family well. When relationships are rooted in the gospel, everything changes. About This Series: Every relationship in your life has the potential to flourish when it's grounded in the gospel."
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "devotional"
 depth: 1
 canonical_url: "https://www.adabible.org/groundwork/"

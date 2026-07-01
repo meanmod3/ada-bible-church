@@ -1,8 +1,8 @@
 ---
 source_url: "https://www.adabible.org/info/this-weekend"
-title: "This Week: Hannah’s Prayer - Ada Bible Church"
+title: "This Week: Patches and Wineskins - Ada Bible Church"
 description: "Feel free to use the form below to keep notes this weekend."
-crawl_date: "2026-05-19"
+crawl_date: "2026-07-01"
 content_type: "general_page"
 depth: 1
 canonical_url: "https://www.adabible.org/info/this-weekend/"
@@ -12,17 +12,23 @@ date_published: "2018-08-28T18:16:40-04:00"
 
 [
 
-# This Week: Hannah’s Prayer
+# This Week: Patches and Wineskins
 
 ](https://info.adabible.org/)
 
-May 16/17 Aaron Buer
+June 27/28 Jeff Manion
 
 Feel free to use the form below to keep notes this weekend.
 
-**9** Once when they had finished eating and drinking in Shiloh, Hannah stood up. Now Eli the priest was sitting on his chair by the doorpost of the Lord’s house. **10** In her deep anguish Hannah prayed to the Lord, weeping bitterly. **11** And she made a vow, saying, “Lord Almighty, if you will only look on your servant’s misery and remember me, and not forget your servant but give her a son, then I will give him to the Lord for all the days of his life, and no razor will ever be used on his head.”
+## Luke 5:33-39
 
-[Read More About This Verse](https://www.bible.com/bible/111/1SA.1.9-11.niv)
+**33** They said to him, “John’s disciples often fast and pray, and so do the disciples of the Pharisees, but yours go on eating and drinking.”
+
+**34** Jesus answered, “Can you make the friends of the bridegroom fast while he is with them? **35** But the time will come when the bridegroom will be taken from them; in those days they will fast.”
+
+**36** He told them this parable: “No one tears a piece out of a new garment to patch an old one. Otherwise, they will have torn the new garment, and the patch from the new will not match the old.**37** And no one pours new wine into old wineskins. Otherwise, the new wine will burst the skins; the wine will run out and the wineskins will be ruined. **38** No, new wine must be poured into new wineskins. **39** And no one after drinking old wine wants the new, for they say, ‘The old is better.’ ”
+
+[Read More About This Verse](https://www.bible.com/bible/111/LUK.5.NIV)
 
 Share
 
