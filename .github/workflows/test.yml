@@ -15,9 +15,18 @@ on:
       - "tests/**"
       - "package.json"
 
+concurrency:
+  # A superseded run is billed to completion beside its replacement.
+  group: "test-${{ github.ref }}"
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    # CI spend ceiling (observed under a minute). Without it the job inherits GitHub's
+    # 360-minute default and one hang bills six hours — see meanmode
+    # vault/governance/ci-cost-policy.md, spend-RATE amendment.
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

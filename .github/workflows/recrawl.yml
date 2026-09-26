@@ -19,9 +19,18 @@ permissions:
   contents: write
   pull-requests: write
 
+concurrency:
+  # A superseded run is billed to completion beside its replacement.
+  group: "recrawl-${{ github.ref }}"
+  cancel-in-progress: true
+
 jobs:
   recrawl:
     runs-on: ubuntu-latest
+    # CI spend ceiling (a quarterly crawl; no successful run on record, so this is a bound). Without it the job inherits GitHub's
+    # 360-minute default and one hang bills six hours — see meanmode
+    # vault/governance/ci-cost-policy.md, spend-RATE amendment.
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
